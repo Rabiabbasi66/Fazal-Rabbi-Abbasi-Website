@@ -240,48 +240,57 @@ const SKILLS = [
       el.closest('.typer__line').appendChild(cursor);
     }
 
-    async function typeText(el, text) {
+    async function typeText(el, text, ms = HERO.typeMs) {
       for (const char of text) {
         el.textContent += char;
-        await sleep(HERO.typeMs);
+        await sleep(ms);
       }
     }
 
-    async function eraseText(el) {
+    async function eraseText(el, ms = HERO.eraseMs) {
       while (el.textContent.length > 0) {
         el.textContent = el.textContent.slice(0, -1);
-        await sleep(HERO.eraseMs);
+        await sleep(ms);
       }
     }
+
+    // The first pass runs at ~60% speed so the headline reaches its full
+    // size (and LCP) sooner; later loops keep the relaxed readable pace.
+    let firstPass = true;
 
     async function runTypingLoop() {
       for (;;) {
+        const typeMs = firstPass ? HERO.typeMs * 0.6 : HERO.typeMs;
+        const eraseMs = firstPass ? HERO.eraseMs * 0.6 : HERO.eraseMs;
+
         // 1. Greeting, then a short pause.
         moveCursorTo(parts.greeting);
-        await typeText(parts.greeting, HERO.greeting);
+        await typeText(parts.greeting, HERO.greeting, typeMs);
         await sleep(HERO.afterGreetingMs);
 
         // 2. Name on its own line, then a longer pause.
         moveCursorTo(parts.name);
-        await typeText(parts.name, HERO.name);
+        await typeText(parts.name, HERO.name, typeMs);
         await sleep(HERO.afterNameMs);
 
         // 3. "I'm a " stays in place while each role is typed, held and erased.
         moveCursorTo(parts.role);
-        await typeText(parts.prefix, HERO.prefix);
+        await typeText(parts.prefix, HERO.prefix, typeMs);
         for (const role of HERO.roles) {
-          await typeText(parts.role, role);
+          await typeText(parts.role, role, typeMs);
           await sleep(HERO.roleHoldMs);
-          await eraseText(parts.role);
+          await eraseText(parts.role, eraseMs);
         }
 
         // 4. Clear the prefix, name and greeting, then restart from empty.
-        await eraseText(parts.prefix);
+        await eraseText(parts.prefix, eraseMs);
         moveCursorTo(parts.name);
-        await eraseText(parts.name);
+        await eraseText(parts.name, eraseMs);
         moveCursorTo(parts.greeting);
-        await eraseText(parts.greeting);
+        await eraseText(parts.greeting, eraseMs);
         await sleep(HERO.emptyMs);
+
+        firstPass = false;
       }
     }
 

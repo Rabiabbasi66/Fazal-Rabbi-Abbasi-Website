@@ -117,17 +117,26 @@ function init() {
     const w = hero.clientWidth;
     const h = hero.clientHeight;
     if (!w || !h) return;
+
+    // Read all DOM geometry first (one layout), then write. The typing
+    // animation invalidates layout constantly, so interleaving reads and
+    // writes here causes forced reflows.
+    const heroRect = hero.getBoundingClientRect();
+    const rectCache = new Map([[hero, heroRect]]);
+    meshes.forEach((mesh) => {
+      const el = anchors[mesh.userData.spec.anchor] || hero;
+      if (!rectCache.has(el)) rectCache.set(el, el.getBoundingClientRect());
+    });
+
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
 
-    const heroRect = hero.getBoundingClientRect();
     const halfFov = THREE.MathUtils.degToRad(camera.fov / 2);
 
     meshes.forEach((mesh) => {
       const { spec } = mesh.userData;
-      const el = anchors[spec.anchor] || hero;
-      const r = el.getBoundingClientRect();
+      const r = rectCache.get(anchors[spec.anchor] || hero) || heroRect;
       // Anchor point in hero-relative CSS pixels, kept inside the hero.
       const x = Math.min(Math.max(r.left - heroRect.left + r.width * spec.ax, spec.px), w - spec.px);
       const y = Math.min(Math.max(r.top - heroRect.top + r.height * spec.ay, spec.px), h - spec.px);
