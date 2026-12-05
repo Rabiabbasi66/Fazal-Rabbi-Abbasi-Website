@@ -76,6 +76,25 @@ const SKILLS = [
   const yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
+  /* ---------- Dark / light theme toggle ----------
+     The head script already applied the saved/system theme before paint;
+     here we only wire the button and keep localStorage + theme-color in sync. */
+  const themeToggle = document.getElementById('theme-toggle');
+  if (themeToggle) {
+    const applyTheme = (theme) => {
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.style.colorScheme = theme;
+      themeToggle.setAttribute('aria-pressed', String(theme === 'dark'));
+      try { localStorage.setItem('theme', theme); } catch (e) {}
+      const meta = document.getElementById('meta-theme-color');
+      if (meta) meta.content = theme === 'dark' ? '#1C1917' : '#FAF7F2';
+    };
+    applyTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+    themeToggle.addEventListener('click', () => {
+      applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+    });
+  }
+
   /* ---------- Skills / toolkit ---------- */
   const skillPanelEls = document.querySelectorAll('[data-skills-panel]');
   if (skillPanelEls.length) {
@@ -358,6 +377,112 @@ const SKILLS = [
   }
 
   /* ==========================================================================
+     GitHub activity — fetched lazily when the section scrolls into view so
+     the api.github.com call never touches the critical loading path.
+     ========================================================================== */
+  const ghRoot = document.getElementById('gh-root');
+  if (ghRoot && 'fetch' in window) {
+    const GH_USER = 'Rabiabbasi66';
+    const GH_CACHE_KEY = 'portfolio-gh-cache';
+    const GH_CACHE_TTL = 30 * 60 * 1000; // 30 min — GitHub's anonymous rate limit is 60/hr
+    const LANG_COLORS = {
+      JavaScript: '#f1e05a', TypeScript: '#3178c6', Python: '#3572A5',
+      HTML: '#e34c26', CSS: '#563d7c', Dockerfile: '#384d54',
+      Shell: '#89e051', Java: '#b07219', Go: '#00ADD8',
+    };
+
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => (
+      { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+    ));
+
+    const timeAgo = (iso) => {
+      const days = Math.floor((Date.now() - new Date(iso).getTime()) / 86400000);
+      if (days < 1) return 'today';
+      if (days < 30) return `${days}d ago`;
+      if (days < 365) return `${Math.floor(days / 30)}mo ago`;
+      return `${Math.floor(days / 365)}y ago`;
+    };
+
+    function renderGitHub(user, repos) {
+      const profile = `
+        <a class="gh__profile" href="https://github.com/${GH_USER}" target="_blank" rel="noopener noreferrer">
+          <img class="gh__avatar" src="${esc(user.avatar_url)}" alt="${esc(user.name || GH_USER)}'s GitHub avatar" width="72" height="72" loading="lazy" decoding="async">
+          <span class="gh__who">
+            <span class="gh__name">${esc(user.name || GH_USER)}</span>
+            <span class="gh__handle">@${GH_USER}</span>
+            ${user.bio ? `<span class="gh__bio">${esc(user.bio)}</span>` : ''}
+            <span class="gh__stats">
+              <span><strong>${user.public_repos}</strong> public repos</span>
+              <span><strong>${user.followers}</strong> followers</span>
+            </span>
+          </span>
+          <span class="gh__viewall">View profile →</span>
+        </a>`;
+
+      const items = repos.map((r) => {
+        const lang = r.language || '';
+        const dot = lang ? `<i class="gh__dot" style="background:${LANG_COLORS[lang] || '#8b949e'}"></i>` : '';
+        return `
+        <li>
+          <a class="gh__repo" href="${esc(r.html_url)}" target="_blank" rel="noopener noreferrer">
+            <span class="gh__repo-name">${esc(r.name)}</span>
+            <span class="gh__repo-desc">${esc(r.description || 'No description provided.')}</span>
+            <span class="gh__repo-meta">
+              ${lang ? `<span class="gh__lang">${dot}${esc(lang)}</span>` : ''}
+              <span>★ ${r.stargazers_count}</span>
+              <span>updated ${timeAgo(r.pushed_at)}</span>
+            </span>
+          </a>
+        </li>`;
+      }).join('');
+
+      ghRoot.innerHTML = profile + `<ul class="gh__repos">${items}</ul>`;
+    }
+
+    function renderGitHubError() {
+      ghRoot.innerHTML = `
+        <p class="gh__error">Couldn't load GitHub activity right now (rate limit?).
+        <a href="https://github.com/${GH_USER}" target="_blank" rel="noopener noreferrer">View my GitHub profile →</a></p>`;
+    }
+
+    async function loadGitHub() {
+      try {
+        const cached = JSON.parse(localStorage.getItem(GH_CACHE_KEY) || 'null');
+        if (cached && Date.now() - cached.ts < GH_CACHE_TTL) {
+          renderGitHub(cached.user, cached.repos);
+          return;
+        }
+        const [userRes, reposRes] = await Promise.all([
+          fetch(`https://api.github.com/users/${GH_USER}`),
+          fetch(`https://api.github.com/users/${GH_USER}/repos?per_page=100&sort=pushed`),
+        ]);
+        if (!userRes.ok || !reposRes.ok) throw new Error('GitHub API error');
+        const user = await userRes.json();
+        const repos = (await reposRes.json())
+          .filter((r) => !r.fork)
+          .slice(0, 6);
+        try {
+          localStorage.setItem(GH_CACHE_KEY, JSON.stringify({ user, repos, ts: Date.now() }));
+        } catch (e) {}
+        renderGitHub(user, repos);
+      } catch {
+        renderGitHubError();
+      }
+    }
+
+    if ('IntersectionObserver' in window) {
+      const ghObserver = new IntersectionObserver((entries, obs) => {
+        if (!entries[0].isIntersecting) return;
+        obs.disconnect();
+        loadGitHub();
+      }, { rootMargin: '200px' });
+      ghObserver.observe(ghRoot);
+    } else {
+      loadGitHub();
+    }
+  }
+
+  /* ==========================================================================
      Contact email link
      The address is stored as two base64 parts and assembled only on click, so
      it never appears in the HTML as a plain address or a working mailto link.
@@ -420,6 +545,7 @@ const SKILLS = [
         email: fields.email.value.trim(),
         subject: `Portfolio message from ${name}`, // backend schema requires a subject
         message: fields.message.value.trim(),
+        website: (form.elements.website && form.elements.website.value) || '', // honeypot
       };
 
       submit.disabled = true;

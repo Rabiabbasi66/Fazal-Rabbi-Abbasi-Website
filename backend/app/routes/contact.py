@@ -18,6 +18,7 @@ class ContactForm(BaseModel):
     email: str
     subject: str
     message: str
+    website: str = ""  # honeypot — bots fill this, humans never see it
 
 # ✅ Email configuration from settings (.env / Vercel env vars)
 SMTP_HOST = settings.SMTP_HOST
@@ -98,6 +99,19 @@ async def send_email_notification(name: str, email: str, subject: str, message: 
         msg.attach(MIMEText(body, 'html'))
 
         # Send email (async SMTP with a hard timeout)
+        sent = await _deliver(msg)
+        if sent:
+            print(f"✅ Email sent to {ADMIN_EMAIL}")
+        return sent
+
+    except Exception as e:
+        print(f"❌ Email error: {e}")
+        return False
+
+
+async def _deliver(msg) -> bool:
+    """Send a prepared MIME message via SMTP with a hard timeout."""
+    try:
         await asyncio.wait_for(
             aiosmtplib.send(
                 msg,
@@ -109,10 +123,7 @@ async def send_email_notification(name: str, email: str, subject: str, message: 
             ),
             timeout=EMAIL_TIMEOUT_SECONDS,
         )
-
-        print(f"✅ Email sent to {ADMIN_EMAIL}")
         return True
-
     except asyncio.TimeoutError:
         print(f"❌ Email timed out after {EMAIL_TIMEOUT_SECONDS}s (SMTP unreachable?)")
         return False
@@ -121,9 +132,36 @@ async def send_email_notification(name: str, email: str, subject: str, message: 
         return False
 
 
+async def send_auto_reply(name: str, email: str):
+    """Send a short confirmation email back to the visitor."""
+    if not SMTP_PASSWORD or not SMTP_FROM:
+        return False
+    try:
+        from html import escape
+        msg = MIMEMultipart()
+        msg['From'] = SMTP_FROM
+        msg['To'] = email
+        msg['Subject'] = "Got your message — Fazal-E-Rabbi Abbasi"
+        msg.attach(MIMEText(f"""
+        <html><body style="font-family: Arial, sans-serif; color: #333;">
+            <p>Hi {escape(name)},</p>
+            <p>Thanks for reaching out through my portfolio. Your message has been received — I'll get back to you soon.</p>
+            <p style="color:#888;font-size:12px;">— Fazal-E-Rabbi Abbasi<br>Backend Developer, Abbottabad, Pakistan</p>
+        </body></html>
+        """, 'html'))
+        return await _deliver(msg)
+    except Exception as e:
+        print(f"❌ Auto-reply error: {e}")
+        return False
+
+
 # ✅ POST is PUBLIC - anyone can send a message
 @router.post("/")
 async def send_contact(form: ContactForm):
+    # Honeypot: pretend success so bots don't retry, but store nothing.
+    if form.website:
+        return {"success": True, "message": "Message sent successfully!"}
+
     try:
         contacts = get_collection("contacts")
 
@@ -139,12 +177,11 @@ async def send_contact(form: ContactForm):
         result = await contacts.insert_one(contact)
         print(f"✅ Saved to MongoDB: {result.inserted_id}")
 
-        # ✅ Send email notification (awaited, but failures don't fail the request)
-        email_sent = await send_email_notification(
-            form.name,
-            form.email,
-            form.subject,
-            form.message
+        # ✅ Send admin notification + visitor auto-reply concurrently.
+        # Failures don't fail the request — the message is already in MongoDB.
+        email_sent, _ = await asyncio.gather(
+            send_email_notification(form.name, form.email, form.subject, form.message),
+            send_auto_reply(form.name, form.email),
         )
 
         return {

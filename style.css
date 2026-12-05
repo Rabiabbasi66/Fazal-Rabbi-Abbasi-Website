@@ -61,6 +61,33 @@
   /* Motion */
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --reveal-duration: 200ms;
+
+  color-scheme: light;
+}
+
+/* Dark theme: same warm palette, inverted. Set via [data-theme] before paint. */
+:root[data-theme="dark"] {
+  --bg: #1C1917;
+  --surface: #26221E;
+  --card: #2E2925;
+  --border: #3D362F;
+  --border-strong: #4A423A;
+  --text: #F3EDE4;
+  --muted: #A89C8E;
+  --muted-ink: #B5A995;
+  --accent: #C97B3D;
+  --accent-ink: #E0A066;
+  --accent-soft: rgba(214, 162, 115, 0.16);
+  --on-accent: #241F1B;
+  --success: #6FBF8B;
+  --success-soft: rgba(111, 191, 139, 0.15);
+  --learning: #9DBFA9;
+  --learning-soft: rgba(157, 191, 169, 0.14);
+  --nav-bg: rgba(28, 25, 23, 0.85);
+  --shadow-color: rgba(0, 0, 0, 0.35);
+  --shadow-color-strong: rgba(0, 0, 0, 0.5);
+
+  color-scheme: dark;
 }
 
 /* ---------- Base ---------- */
@@ -186,11 +213,36 @@ h1, h2, h3, p, figure { margin: 0; }
   text-overflow: ellipsis;
 }
 
+.nav__side {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 .nav__menu {
   display: flex;
   align-items: center;
   gap: 4px;
 }
+
+/* Dark/light theme toggle */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px; height: 40px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--text);
+  cursor: pointer;
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.theme-toggle:hover { color: var(--accent-ink); border-color: var(--accent); transform: translateY(-1px); }
+.theme-toggle .icon { width: 18px; height: 18px; }
+:root[data-theme="dark"] .icon-sun { display: none; }
+:root:not([data-theme="dark"]) .icon-moon { display: none; }
 
 .nav__link {
   display: inline-block;
@@ -586,6 +638,30 @@ h1, h2, h3, p, figure { margin: 0; }
 }
 .card__links a:hover { text-decoration: underline; }
 
+/* Case study rows inside project cards */
+.case {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+}
+.case__row {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 10px;
+  font-size: 0.88rem;
+}
+.case__label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-ink);
+  padding-top: 3px;
+}
+.case__text { color: var(--muted-ink); line-height: 1.55; }
+.case__row--result .case__text { color: var(--text); font-weight: 500; }
+
 /* ---------- 3D tilt (vars set by main.js on fine pointers only) ---------- */
 .tilt {
   transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
@@ -597,6 +673,120 @@ h1, h2, h3, p, figure { margin: 0; }
   .card:hover { --lift: -4px; }
   .card:hover .card__media img { transform: scale(1.02); }
 }
+
+/* ==========================================================================
+   GitHub activity (rendered by main.js)
+   ========================================================================== */
+.gh { display: grid; gap: 20px; }
+.gh__loading { color: var(--muted); font-size: 0.9rem; }
+
+.gh__profile {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.gh__profile:hover { border-color: var(--accent); transform: translateY(-2px); }
+.gh__avatar {
+  width: 72px; height: 72px;
+  flex: none;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: var(--card);
+}
+.gh__who { display: grid; gap: 2px; min-width: 0; }
+.gh__name { font-size: 1.05rem; font-weight: 700; }
+.gh__handle { font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted); }
+.gh__bio {
+  margin-top: 6px;
+  font-size: 0.9rem;
+  color: var(--muted-ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: clamp;
+  overflow: hidden;
+}
+.gh__stats {
+  display: flex;
+  gap: 18px;
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--muted-ink);
+}
+.gh__stats strong { color: var(--text); font-weight: 600; }
+.gh__viewall {
+  margin-left: auto;
+  flex: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--accent-ink);
+  white-space: nowrap;
+}
+
+.gh__repos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 16px;
+}
+.gh__repo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  padding: 18px 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.2s var(--ease), transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+.gh__repo:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+.gh__repo-name {
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--accent-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gh__repo-desc {
+  font-size: 0.86rem;
+  color: var(--muted-ink);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: clamp;
+  overflow: hidden;
+  flex: 1;
+}
+.gh__repo-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+.gh__lang { display: inline-flex; align-items: center; gap: 6px; }
+.gh__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--border-strong); flex: none; }
+.gh__error { color: var(--muted-ink); font-size: 0.95rem; }
+.gh__error a { color: var(--accent-ink); font-weight: 600; }
 
 /* ---------- Skills ---------- */
 .skills {
@@ -796,6 +986,16 @@ h1, h2, h3, p, figure { margin: 0; }
   transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
 }
 .form textarea { resize: vertical; min-height: 130px; }
+
+/* Honeypot field: present in DOM for bots, invisible to humans */
+.hp-field {
+  position: absolute !important;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
 .form input::placeholder,
 .form textarea::placeholder { color: var(--muted); opacity: 1; }
 .form input:focus,

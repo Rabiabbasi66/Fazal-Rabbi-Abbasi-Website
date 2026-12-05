@@ -6,7 +6,8 @@
   <title>Fazal-E-Rabbi Abbasi | Python &amp; Backend Developer</title>
   <meta name="description" content="Portfolio of Fazal-E-Rabbi Abbasi, 7th semester Software Engineering student, Python and backend developer and aspiring platform engineer focused on Linux, Docker and CI/CD.">
   <meta name="author" content="Fazal-E-Rabbi Abbasi">
-  <meta name="theme-color" content="#FAF7F2">
+  <meta name="theme-color" id="meta-theme-color" content="#FAF7F2">
+  <meta name="color-scheme" content="light dark">
   <link rel="canonical" href="https://fazal-rabbi-abbasi-website.vercel.app/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
@@ -25,13 +26,46 @@
   <meta name="twitter:description" content="Backend developer and aspiring platform engineer. Python, FastAPI, Linux, Docker and CI/CD.">
   <meta name="twitter:image" content="https://fazal-rabbi-abbasi-website.vercel.app/og-image.jpg">
 
+  <!-- Structured data for search engines -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Fazal-E-Rabbi Abbasi",
+    "url": "https://fazal-rabbi-abbasi-website.vercel.app/",
+    "jobTitle": "Backend Developer",
+    "description": "7th semester Software Engineering student, Python and backend developer focused on FastAPI, Linux, Docker and CI/CD.",
+    "address": { "@type": "PostalAddress", "addressLocality": "Abbottabad", "addressCountry": "PK" },
+    "sameAs": [
+      "https://github.com/Rabiabbasi66",
+      "https://www.linkedin.com/in/fazal-e-rabbi-abbasi-a0200a443/",
+      "https://www.instagram.com/fazal_rabbi2816/"
+    ]
+  }
+  </script>
+
+  <!-- Apply saved/system theme before first paint (no flash) -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'dark' && t !== 'light') {
+        t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.dataset.theme = t;
+      document.documentElement.style.colorScheme = t;
+      var meta = document.getElementById('meta-theme-color');
+      if (meta) meta.content = t === 'dark' ? '#1C1917' : '#FAF7F2';
+    })();
+  </script>
+
   <!-- Self-hosted fonts + critical hero image -->
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="images/fazal-480.webp" as="image" type="image/webp">
   <!-- Three.js is decorative and loads after `load`; preconnect warms the CDN connection -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 
   <!-- Mark JS as available before first paint so reveal animations never flash -->
   <script>document.documentElement.classList.add('js');</script>
@@ -53,10 +87,15 @@
         <span class="nav__toggle-bar"></span>
       </button>
 
-      <nav aria-label="Primary">
+      <nav class="nav__side" aria-label="Primary">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 14.2A8.5 8.5 0 0 1 9.8 3.6a8.5 8.5 0 1 0 10.6 10.6Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </button>
         <ul class="nav__menu" id="nav-menu">
           <li><a class="nav__link" href="#about">About</a></li>
           <li><a class="nav__link" href="#projects">Projects</a></li>
+          <li><a class="nav__link" href="#github">GitHub</a></li>
           <li><a class="nav__link" href="#skills">Skills</a></li>
           <li><a class="nav__link" href="#contact">Contact</a></li>
         </ul>
@@ -200,6 +239,11 @@
               <div class="card__body">
                 <h3 class="card__title">DevOps Monitor Pro</h3>
                 <p class="card__desc">Infrastructure monitoring and alerting platform that tracks Windows machines in real time (CPU, RAM, disk) through a dedicated agent, with a WebSockets live feed.</p>
+                <div class="case">
+                  <p class="case__row"><span class="case__label mono">Problem</span><span class="case__text">No single view of fleet health — checking each Windows machine by hand does not scale.</span></p>
+                  <p class="case__row"><span class="case__label mono">Built</span><span class="case__text">A Python agent on each machine streams CPU, RAM and disk metrics to a FastAPI backend over WebSockets, with a Streamlit dashboard, JWT auth, MongoDB history, Docker packaging and a GitHub Actions release pipeline.</span></p>
+                  <p class="case__row case__row--result"><span class="case__label mono">Result</span><span class="case__text">Live fleet metrics in one dashboard, shipped via a one-click Windows agent installer.<!-- TODO: add a real metric, e.g. "p95 metric latency 120ms" or "N machines monitored" --></span></p>
+                </div>
                 <!-- Measurable result line for this project: [add real metric here]. Use only a verified number from Fazal. -->
                 <ul class="tags" aria-label="Tech stack">
                   <li>Python</li><li>FastAPI</li><li>Streamlit</li><li>MongoDB</li><li>WebSockets</li><li>JWT</li><li>Docker</li><li>GitHub Actions</li>
@@ -221,6 +265,11 @@
               <div class="card__body">
                 <h3 class="card__title">AgriScan 3D</h3>
                 <p class="card__desc">AI-powered drone crop mapping and disease detection using WebGPU rendering, FastAPI, MongoDB and computer vision.</p>
+                <div class="case">
+                  <p class="case__row"><span class="case__label mono">Problem</span><span class="case__text">Scouting crops for disease means walking fields — early detection needs per-plant detail at scale.</span></p>
+                  <p class="case__row"><span class="case__label mono">Built</span><span class="case__text">Drone imagery fed into a computer-vision detection pipeline, visualized as an interactive WebGPU 3D field map backed by FastAPI and MongoDB.</span></p>
+                  <p class="case__row case__row--result"><span class="case__label mono">Result</span><span class="case__text">Interactive 3D crop-health map generated from aerial imagery.<!-- TODO: add a real metric, e.g. detection accuracy or fields mapped --></span></p>
+                </div>
                 <ul class="tags" aria-label="Tech stack">
                   <li>Python</li><li>FastAPI</li><li>Computer Vision</li><li>MongoDB</li><li>WebGPU</li>
                 </ul>
@@ -240,6 +289,11 @@
               <div class="card__body">
                 <h3 class="card__title">AI Chat Application</h3>
                 <p class="card__desc">AI-powered chatbot with real-time messaging over WebSockets and intelligent responses.</p>
+                <div class="case">
+                  <p class="case__row"><span class="case__label mono">Problem</span><span class="case__text">Chat UIs feel dead when responses lag — the goal was real-time, streaming-feel conversations.</span></p>
+                  <p class="case__row"><span class="case__label mono">Built</span><span class="case__text">React frontend with a FastAPI backend; LLM-generated replies delivered over persistent WebSockets.</span></p>
+                  <p class="case__row case__row--result"><span class="case__label mono">Result</span><span class="case__text">Responsive chatbot with real-time message delivery.<!-- TODO: add a real metric, e.g. message latency or model used --></span></p>
+                </div>
                 <ul class="tags" aria-label="Tech stack">
                   <li>AI / LLM</li><li>WebSockets</li><li>FastAPI</li><li>React.js</li>
                 </ul>
@@ -259,6 +313,11 @@
               <div class="card__body">
                 <h3 class="card__title">3D Portfolio Website</h3>
                 <p class="card__desc">This site: a hand-written portfolio with subtle Three.js 3D, responsive layout and a FastAPI + MongoDB contact backend.</p>
+                <div class="case">
+                  <p class="case__row"><span class="case__label mono">Problem</span><span class="case__text">A portfolio that reads like every other template does not get remembered.</span></p>
+                  <p class="case__row"><span class="case__label mono">Built</span><span class="case__text">Hand-written HTML, CSS and JS — subtle Three.js hero, typing headline, CSS 3D tilt — plus a FastAPI + MongoDB contact backend deployed on Vercel.</span></p>
+                  <p class="case__row case__row--result"><span class="case__label mono">Result</span><span class="case__text">Fast, animated single-page portfolio with a working contact pipeline.<!-- TODO: add a real metric, e.g. Lighthouse scores --></span></p>
+                </div>
                 <ul class="tags" aria-label="Tech stack">
                   <li>Three.js</li><li>JavaScript</li><li>FastAPI</li><li>MongoDB</li>
                 </ul>
@@ -273,11 +332,28 @@
       </div>
     </section>
 
-    <!-- ============ SKILLS ============ -->
-    <section class="section" id="skills" aria-labelledby="skills-title">
+    <!-- ============ GITHUB ============ -->
+    <section class="section" id="github" aria-labelledby="github-title">
       <div class="container">
         <header class="section__head reveal">
-          <p class="eyebrow mono">03 / skills</p>
+          <p class="eyebrow mono">03 / open source</p>
+          <h2 class="section__title" id="github-title">On GitHub</h2>
+          <p class="section__lead">Repos I actually ship to — recent work, experiments and tools, pulled live from the GitHub API.</p>
+        </header>
+
+        <!-- Populated by main.js only when this section scrolls into view,
+             so the API call never touches the critical loading path. -->
+        <div class="gh reveal" id="gh-root">
+          <p class="gh__loading mono" role="status">Loading GitHub activity…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="section section--alt" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow mono">04 / skills</p>
           <h2 class="section__title" id="skills-title">Toolkit</h2>
           <p class="section__lead">Backend, databases and infrastructure, grouped by how I use them.</p>
           <div class="skills-filter" role="group" aria-label="Filter skills by level">
@@ -313,7 +389,7 @@
     <section class="section section--alt" id="contact" aria-labelledby="contact-title">
       <div class="container">
         <header class="section__head reveal">
-          <p class="eyebrow mono">04 / CONTACT</p>
+          <p class="eyebrow mono">05 / CONTACT</p>
           <h2 class="section__title" id="contact-title">Let's build something</h2>
           <p class="section__lead">I'm always interested in hearing about internships, projects and opportunities. Whether you have a question or just want to say hi, feel free to reach out.</p>
         </header>
@@ -364,6 +440,11 @@
               <label for="message">Message</label>
               <textarea id="message" name="message" rows="5" required minlength="10" maxlength="2000" placeholder="Tell me about the role or project"></textarea>
             </div>
+            <!-- Honeypot: hidden from humans, bots fill it and the API ignores the message -->
+            <div class="hp-field" aria-hidden="true">
+              <label for="website">Website</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
             <button type="submit" class="btn btn--primary">Send message</button>
             <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
           </form>
@@ -386,7 +467,7 @@
     <symbol id="i-whatsapp" viewBox="0 0 448 512"><path fill="currentColor" d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zM223.9 438.7c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></symbol>
   </svg>
 
-  <script src="main.js?v=8" defer></script>
+  <script src="main.js?v=9" defer></script>
   <script>
     // The 3D hero is decorative: fetch three.js + WebGL init only after the
     // page has loaded and the main thread is idle, so it never competes with
