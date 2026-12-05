@@ -1,12 +1,15 @@
 from fastapi import APIRouter, HTTPException, Depends
 from pydantic import BaseModel
 from datetime import datetime
-from app.database import get_collection
-from app.utils.auth import get_current_admin_user
-import smtplib
+import asyncio
+
+import aiosmtplib
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
-import os
+
+from app.config import settings
+from app.database import get_collection
+from app.utils.auth import get_current_admin_user
 
 router = APIRouter(prefix="/contact", tags=["Contact"])
 
@@ -16,25 +19,32 @@ class ContactForm(BaseModel):
     subject: str
     message: str
 
-# ✅ Email configuration from .env
-SMTP_HOST = os.getenv("SMTP_HOST", "smtp.gmail.com")
-SMTP_PORT = int(os.getenv("SMTP_PORT", "587"))
-SMTP_USER = os.getenv("SMTP_USER", "")
-SMTP_PASSWORD = os.getenv("SMTP_PASSWORD", "")
-SMTP_FROM = os.getenv("SMTP_FROM", "")
-ADMIN_EMAIL = os.getenv("ADMIN_EMAIL", "Rabif1820@gmail.com")
+# ✅ Email configuration from settings (.env / Vercel env vars)
+SMTP_HOST = settings.SMTP_HOST
+SMTP_PORT = settings.SMTP_PORT
+SMTP_USER = settings.SMTP_USER
+SMTP_PASSWORD = settings.SMTP_PASSWORD
+SMTP_FROM = settings.SMTP_FROM or settings.SMTP_USER
+ADMIN_EMAIL = settings.ADMIN_EMAIL or "Rabif1820@gmail.com"
 
-def send_email_notification(name: str, email: str, subject: str, message: str):
-    """Send email notification using SMTP"""
+# SMTP must never hang the request on serverless (Vercel kills at ~10-60s)
+EMAIL_TIMEOUT_SECONDS = 15
+
+async def send_email_notification(name: str, email: str, subject: str, message: str):
+    """Send email notification using SMTP (async, non-blocking)"""
+    if not SMTP_PASSWORD:
+        print("⚠️ SMTP_PASSWORD not set. Email not sent.")
+        return False
+
     try:
-        if not SMTP_PASSWORD:
-            print("⚠️ SMTP_PASSWORD not set. Email not sent.")
-            return False
 
         # Create email
         msg = MIMEMultipart()
         msg['From'] = SMTP_FROM
         msg['To'] = ADMIN_EMAIL
+        if not msg['From']:
+            print("⚠️ SMTP_FROM/SMTP_USER not set. Email not sent.")
+            return False
         msg['Subject'] = f"📧 New Contact from {name}: {subject}"
         msg['Reply-To'] = email
 
@@ -87,16 +97,25 @@ def send_email_notification(name: str, email: str, subject: str, message: str):
 
         msg.attach(MIMEText(body, 'html'))
 
-        # Send email
-        server = smtplib.SMTP(SMTP_HOST, SMTP_PORT)
-        server.starttls()
-        server.login(SMTP_USER, SMTP_PASSWORD)
-        server.send_message(msg)
-        server.quit()
+        # Send email (async SMTP with a hard timeout)
+        await asyncio.wait_for(
+            aiosmtplib.send(
+                msg,
+                hostname=SMTP_HOST,
+                port=SMTP_PORT,
+                username=SMTP_USER,
+                password=SMTP_PASSWORD,
+                start_tls=True,
+            ),
+            timeout=EMAIL_TIMEOUT_SECONDS,
+        )
 
         print(f"✅ Email sent to {ADMIN_EMAIL}")
         return True
 
+    except asyncio.TimeoutError:
+        print(f"❌ Email timed out after {EMAIL_TIMEOUT_SECONDS}s (SMTP unreachable?)")
+        return False
     except Exception as e:
         print(f"❌ Email error: {e}")
         return False
@@ -120,8 +139,8 @@ async def send_contact(form: ContactForm):
         result = await contacts.insert_one(contact)
         print(f"✅ Saved to MongoDB: {result.inserted_id}")
 
-        # ✅ Send email notification
-        email_sent = send_email_notification(
+        # ✅ Send email notification (awaited, but failures don't fail the request)
+        email_sent = await send_email_notification(
             form.name,
             form.email,
             form.subject,
