@@ -49,6 +49,9 @@ app.add_middleware(
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
+    # Vercel preview deployments get a new URL every deploy, so allow any
+    # preview/production hostname under this project's *.vercel.app names.
+    allow_origin_regex=r"https://fazal-rabbi-abbasi-website[a-z0-9-]*\.vercel\.app",
 )
 
 # =====================================================
