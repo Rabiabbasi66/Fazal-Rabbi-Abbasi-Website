@@ -27,7 +27,7 @@ My strongest tools are Python and FastAPI, with MongoDB and MySQL for persistenc
 |---|---|
 | **Education** | BS Software Engineering, Sarhad University of Science and Information Technology, Peshawar |
 | **Study period** | 2023 to 2027 |
-| **Current stage** | 7th semester, final year |
+| **Current stage** | 8th semester, final year |
 | **Focus** | Backend APIs and databases, Linux, Docker, CI/CD, platform engineering |
 | **Location** | Abbottabad, Pakistan |
 
@@ -142,7 +142,7 @@ The portfolio renders these from one `SKILLS` array in `main.js`, grouped into t
 
 Sarhad University of Science and Information Technology, Peshawar
 
-2023 to 2027 · Currently 7th semester (final year)
+2023 to 2027 · Currently 8th semester (final year)
 
 Coursework and projects have focused on backend development, databases, Linux, containerisation and software delivery. My final-year work includes AgriScan 3D, an AI-assisted crop surveying platform.
 
