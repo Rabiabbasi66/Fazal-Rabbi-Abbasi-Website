@@ -1,6 +1,6 @@
 # Fazal-E-Rabbi Abbasi
 
-**Backend Developer & Aspiring Platform Engineer**
+**Full Stack Web Developer & AI Engineer**
 
 <p align="left">
   <a href="https://fazal-rabbi-abbasi-website.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-Live-0f766e?style=flat-square&logo=vercel&logoColor=white" alt="Live portfolio"></a>
@@ -9,26 +9,28 @@
   <a href="mailto:rabif1820@gmail.com"><img src="https://img.shields.io/badge/Email-rabif1820%40gmail.com-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Email"></a>
 </p>
 
-I am a full-stack engineer with a backend focus, currently completing a BS in Software Engineering at Sarhad University of Science and Information Technology, Peshawar. I build APIs and data layers with Python, FastAPI, MongoDB and MySQL, and I am moving toward platform engineering through Linux, Docker, CI/CD and observability. I am open to internships and early-career backend or platform engineering opportunities.
+I am a Full Stack Web Developer and AI Engineer, and a final-year (8th semester) BS Software Engineering student at Sarhad University of Science & IT, Peshawar (2023 to 2027). I build production-level web apps plus Android and iOS apps, working across Python, React, FastAPI, REST APIs, MongoDB, PostgreSQL, Redis, Linux, Docker and CI/CD with GitHub Actions. I am open to internships and entry-level roles, on-site in Abbottabad or remote.
 
-Based in Abbottabad, Pakistan.
+Based in Abbottabad, Pakistan. Languages: English, Urdu.
 
 ---
 
 ## About
 
-Most of my work sits behind the interface: designing APIs that behave predictably, modelling data so it stays consistent as an application grows, and writing code another developer can read without a walkthrough. I also care about the operational side of software: how a service is containerised, deployed, observed and kept healthy.
+I build production-level web applications end to end, from responsive interfaces in HTML, CSS, JavaScript and React to APIs with FastAPI and data layers in MongoDB, PostgreSQL and Redis. I also build Android and iOS apps, and I package and ship with Docker, Nginx, GitHub Actions, Vercel, Netlify, Streamlit and Modal.
 
-My strongest tools are Python and FastAPI, with MongoDB and MySQL for persistence. I am currently deepening my platform engineering skills across Kubernetes, Helm, infrastructure as code, monitoring and GitOps, while continuing to build and ship full-stack projects.
+On the AI side, I understand how LLMs work — tokens, next-token prediction, context windows and hallucination — and work with prompt engineering and RAG. I use AI tools to design, code, debug and review faster while I own the architecture and verify the result.
 
 ### Quick facts
 
 | | |
 |---|---|
-| **Education** | BS Software Engineering, Sarhad University of Science and Information Technology, Peshawar |
+| **Education** | BS Software Engineering, Sarhad University of Science & IT, Peshawar |
 | **Study period** | 2023 to 2027 |
 | **Current stage** | 8th semester, final year |
-| **Focus** | Backend APIs and databases, Linux, Docker, CI/CD, platform engineering |
+| **Focus** | Full Stack Web Development and AI Engineering |
+| **Availability** | Internships and entry-level roles, on-site in Abbottabad or remote |
+| **Languages** | English, Urdu |
 | **Location** | Abbottabad, Pakistan |
 
 ---
@@ -102,7 +104,7 @@ A single-page portfolio written in plain HTML, CSS and JavaScript, with no front
 
 - Responsive layout at phone, tablet and desktop widths, with a mobile navigation menu
 - Accessible skills view with two toggle buttons, keyboard controls and focus states
-- Contact form with client-side validation and a FastAPI and MongoDB backend
+- Contact form with client-side validation and a FastAPI and MongoDB service
 - Email address assembled on click rather than exposed as a plain `mailto:` link in the HTML
 - Three.js background paused when the hero is off-screen or the tab is hidden
 
@@ -116,23 +118,26 @@ A single-page portfolio written in plain HTML, CSS and JavaScript, with no front
 
 The portfolio renders these from one `SKILLS` array in `main.js`, grouped into two views.
 
-### Comfortable with (20)
+### Comfortable with (23)
 
-- **Languages:** HTML, CSS, JavaScript, Python
-- **Backend and databases:** FastAPI, MongoDB, SQL, MySQL, REST APIs, APIs
-- **DevOps and Linux:** Linux, Docker, Git, GitHub
-- **Tools and deployment:** Vercel, Netlify, Render, Postman
-- **AI and 3D:** YOLOv8 (AI), Three.js (basic)
+- **Languages:** Python, HTML, CSS, JavaScript
+- **Frontend and 3D:** React, Three.js (basic)
+- **APIs and Data:** FastAPI, REST APIs, MongoDB, PostgreSQL, Redis
+- **DevOps and Deployment:** Linux, Docker, Git, GitHub, Postman, Nginx, CI/CD (GitHub Actions), Vercel, Netlify, Streamlit, Modal
+- **Computer Vision:** Ultralytics YOLOv8 (image classification)
 
-### Currently learning (18)
+### AI knowledge (10)
 
-- **CI/CD and automation:** CI/CD Pipelines, GitHub Actions, Jenkins, Bash Scripting
-- **Containers and orchestration:** Kubernetes, Helm, Docker Compose
-- **Infrastructure as code:** Terraform, Ansible
-- **Monitoring and observability:** Prometheus, Grafana
-- **GitOps and platform engineering:** GitOps, ArgoCD, Internal Developer Platforms
-- **Cloud and networking:** AWS (basics), Nginx
-- **Data:** Redis, GraphQL
+- **How LLMs work:** Tokens, next-token prediction, context windows, hallucination
+- **Prompting and Retrieval:** Prompt engineering, RAG
+- **AI-assisted Development:** Design, coding, debugging, review
+
+I use AI tools to design, code, debug and review faster while I own the architecture and verify the result.
+
+### Builds
+
+- Production-level web apps
+- Android and iOS apps
 
 ---
 
@@ -144,7 +149,7 @@ Sarhad University of Science and Information Technology, Peshawar
 
 2023 to 2027 · Currently 8th semester (final year)
 
-Coursework and projects have focused on backend development, databases, Linux, containerisation and software delivery. My final-year work includes AgriScan 3D, an AI-assisted crop surveying platform.
+Coursework and projects span full-stack web development, AI engineering, databases, Linux, containerisation and deployment. My final-year project is AgriScan 3D, an AI-assisted crop surveying platform using Ultralytics YOLOv8 image classification.
 
 ---
 
@@ -175,6 +180,8 @@ The frontend is intentionally static. The contact form posts to the FastAPI serv
 - **Upwork:** [Freelance profile](https://www.upwork.com/freelancers/~014851cdad1612d7e5)
 - **Instagram:** [@fazal_rabbi2816](https://www.instagram.com/fazal_rabbi2816/)
 - **Location:** Abbottabad, Pakistan
+- **Languages:** English, Urdu
+- **Availability:** Internships and entry-level roles, on-site in Abbottabad or remote
 
 ---
 

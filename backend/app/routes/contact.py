@@ -1,5 +1,5 @@
-from fastapi import APIRouter, HTTPException, Depends
-from pydantic import BaseModel
+from fastapi import APIRouter, HTTPException, Depends, Request
+from pydantic import BaseModel, EmailStr, Field, field_validator
 from datetime import datetime
 import asyncio
 
@@ -10,15 +10,21 @@ from email.mime.multipart import MIMEMultipart
 from app.config import settings
 from app.database import get_collection
 from app.utils.auth import get_current_admin_user
+from app.utils.rate_limit import limiter
 
 router = APIRouter(prefix="/contact", tags=["Contact"])
 
 class ContactForm(BaseModel):
-    name: str
-    email: str
-    subject: str
-    message: str
-    website: str = ""  # honeypot — bots fill this, humans never see it
+    name: str = Field(..., min_length=2, max_length=100)
+    email: EmailStr = Field(..., max_length=254)
+    subject: str = Field(..., min_length=3, max_length=200)
+    message: str = Field(..., min_length=10, max_length=2000)
+    website: str = Field(default="", max_length=500)  # honeypot — bots fill this, humans never see it
+
+    @field_validator("name", "email", "subject", "message", "website", mode="before")
+    @classmethod
+    def strip_whitespace(cls, value):
+        return value.strip() if isinstance(value, str) else value
 
 # ✅ Email configuration from settings (.env / Vercel env vars)
 SMTP_HOST = settings.SMTP_HOST
@@ -146,7 +152,7 @@ async def send_auto_reply(name: str, email: str):
         <html><body style="font-family: Arial, sans-serif; color: #333;">
             <p>Hi {escape(name)},</p>
             <p>Thanks for reaching out through my portfolio. Your message has been received — I'll get back to you soon.</p>
-            <p style="color:#888;font-size:12px;">— Fazal-E-Rabbi Abbasi<br>Backend Developer, Abbottabad, Pakistan</p>
+            <p style="color:#888;font-size:12px;">— Fazal-E-Rabbi Abbasi<br>Full Stack Web Developer &amp; AI Engineer, Abbottabad, Pakistan</p>
         </body></html>
         """, 'html'))
         return await _deliver(msg)
@@ -157,7 +163,8 @@ async def send_auto_reply(name: str, email: str):
 
 # ✅ POST is PUBLIC - anyone can send a message
 @router.post("/")
-async def send_contact(form: ContactForm):
+@limiter.limit("5/minute")
+async def send_contact(request: Request, form: ContactForm):
     # Honeypot: pretend success so bots don't retry, but store nothing.
     if form.website:
         return {"success": True, "message": "Message sent successfully!"}

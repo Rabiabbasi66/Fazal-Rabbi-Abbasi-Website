@@ -1,68 +1,71 @@
 /* ==========================================================================
-   main.js — navigation, typing headline, skills, 3D tilt, scroll reveal, contact
+   main.js — navigation, skills, motion system, GitHub feed, contact
    Vanilla JS, no dependencies.
    ========================================================================== */
 
 /* ==========================================================================
-   Skills / toolkit — edit this single list to change the chips on the page.
-   Groups without `learning: true` render as solid "known" chips; groups with
-   it render as dotted "learning" chips with a small tag.
+   Skills / toolkit — edit this single list to change the groups and chips.
+   Each item maps to an inline SVG symbol named `i-skill-<icon>`.
    ========================================================================== */
 const SKILLS = [
   {
-    title: 'Languages',
-    items: ['HTML', 'CSS', 'JavaScript', 'Python'],
+    title: 'Languages & Frontend',
+    items: [
+      { name: 'Python', icon: 'python' },
+      { name: 'HTML', icon: 'html' },
+      { name: 'CSS', icon: 'css' },
+      { name: 'JavaScript', icon: 'javascript' },
+      { name: 'React', icon: 'react' },
+      { name: 'Three.js (basic)', icon: 'three' },
+    ],
   },
   {
-    title: 'Backend and Databases',
-    items: ['FastAPI', 'MongoDB', 'SQL', 'MySQL', 'REST APIs', 'APIs'],
+    title: 'Backend & APIs',
+    items: [
+      { name: 'FastAPI', icon: 'fastapi' },
+      { name: 'REST APIs', icon: 'api' },
+      { name: 'Redis', icon: 'redis' },
+      { name: 'Postman', icon: 'postman' },
+    ],
   },
   {
-    title: 'DevOps and Linux',
-    items: ['Linux', 'Docker', 'Git', 'GitHub'],
+    title: 'Databases',
+    items: [
+      { name: 'MongoDB', icon: 'mongodb' },
+      { name: 'MySQL', icon: 'mysql' },
+    ],
   },
   {
-    title: 'Tools and Deployment',
-    items: ['Vercel', 'Netlify', 'Render', 'Postman'],
+    title: 'AI & ML',
+    items: [
+      { name: 'LLMs', icon: 'llm' },
+      { name: 'Prompt engineering', icon: 'prompt' },
+      { name: 'RAG', icon: 'rag' },
+      { name: 'Token prediction (how LLMs generate text)', icon: 'token' },
+      { name: 'Ultralytics YOLOv8 (classification)', icon: 'vision' },
+      { name: 'Streamlit', icon: 'streamlit' },
+      { name: 'Modal', icon: 'modal' },
+    ],
   },
   {
-    title: 'AI and 3D',
-    items: ['YOLOv8 (AI)', 'Three.js (basic)'],
+    title: 'DevOps & Cloud',
+    items: [
+      { name: 'Linux', icon: 'linux' },
+      { name: 'Docker', icon: 'docker' },
+      { name: 'Nginx', icon: 'nginx' },
+      { name: 'Git', icon: 'git' },
+      { name: 'GitHub', icon: 'github' },
+      { name: 'CI/CD', icon: 'cicd' },
+      { name: 'Jenkins', icon: 'jenkins' },
+      { name: 'GitHub Actions', icon: 'actions' },
+    ],
   },
   {
-    title: 'CI/CD and Automation',
-    learning: true,
-    items: ['CI/CD Pipelines', 'GitHub Actions', 'Jenkins', 'Bash Scripting'],
-  },
-  {
-    title: 'Containers and Orchestration',
-    learning: true,
-    items: ['Kubernetes', 'Helm', 'Docker Compose'],
-  },
-  {
-    title: 'Infrastructure as Code',
-    learning: true,
-    items: ['Terraform', 'Ansible'],
-  },
-  {
-    title: 'Monitoring and Observability',
-    learning: true,
-    items: ['Prometheus', 'Grafana'],
-  },
-  {
-    title: 'GitOps and Platform Engineering',
-    learning: true,
-    items: ['GitOps', 'ArgoCD', 'Internal Developer Platforms'],
-  },
-  {
-    title: 'Cloud and Networking',
-    learning: true,
-    items: ['AWS (basics)', 'Nginx'],
-  },
-  {
-    title: 'Data',
-    learning: true,
-    items: ['Redis', 'GraphQL'],
+    title: 'Deployment',
+    items: [
+      { name: 'Vercel', icon: 'vercel' },
+      { name: 'Netlify', icon: 'netlify' },
+    ],
   },
 ];
 
@@ -70,7 +73,7 @@ const SKILLS = [
   'use strict';
 
   const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- Footer year ---------- */
   const yearEl = document.getElementById('year');
@@ -96,78 +99,62 @@ const SKILLS = [
   }
 
   /* ---------- Skills / toolkit ---------- */
-  const skillPanelEls = document.querySelectorAll('[data-skills-panel]');
-  if (skillPanelEls.length) {
-    const knownGroups = SKILLS.filter((group) => !group.learning);
-    const learningGroups = SKILLS.filter((group) => group.learning);
-    const countSkills = (groups) => groups.reduce((total, group) => total + group.items.length, 0);
+  const skillsRoot = document.querySelector('[data-skills-root]');
+  if (skillsRoot) {
+    const chipIcon = (name) => `<svg class="skill-chip__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-skill-${name}"></use></svg>`;
 
-    const renderGroups = (groups) => groups.map((group) => {
-      const chips = group.items.map((skill) => {
-        const note = group.learning ? '<span class="chip__note mono">learning</span>' : '';
-        return `<li class="chip${group.learning ? ' chip--learning' : ''}">${skill}${note}</li>`;
-      }).join('');
+    skillsRoot.innerHTML = SKILLS.map((group) => {
+      const chips = group.items.map((skill, index) => `
+        <li class="skill-chip" style="--chip-delay:${Math.min(index, 7) * 60}ms">
+          ${chipIcon(skill.icon)}<span>${skill.name}</span>
+        </li>`).join('');
 
-      return `<div class="skill-group reveal">
+      return `<div class="skill-group">
         <h3 class="skill-group__title mono">${group.title}</h3>
-        <ul class="chips" aria-label="${group.title} skills">${chips}</ul>
+        <ul class="chips">${chips}</ul>
       </div>`;
     }).join('');
 
-    const knownMount = document.querySelector('[data-skills-panel="known"]');
-    const learningMount = document.querySelector('[data-skills-panel="learning"]');
-    if (knownMount) knownMount.innerHTML = renderGroups(knownGroups);
-    if (learningMount) learningMount.innerHTML = renderGroups(learningGroups);
-
-    // Counts are always derived from SKILLS, so they stay correct when edited.
-    const setCount = (key, count) => {
-      const el = document.querySelector(`[data-skill-count="${key}"]`);
-      if (el) el.textContent = `(${count})`;
-    };
-    setCount('known', countSkills(knownGroups));
-    setCount('learning', countSkills(learningGroups));
-
-    const filters = Array.from(document.querySelectorAll('[data-skill-filter]'));
-    const panels = {
-      known: document.getElementById('skills-panel-known'),
-      learning: document.getElementById('skills-panel-learning'),
-    };
-
-    function setSkillFilter(name) {
-      filters.forEach((button) => {
-        button.setAttribute('aria-pressed', String(button.dataset.skillFilter === name));
-      });
-
-      Object.entries(panels).forEach(([key, panel]) => {
-        if (!panel) return;
-        const active = key === name;
-        panel.classList.toggle('is-active', active);
-        panel.setAttribute('aria-hidden', String(!active));
-        if ('inert' in panel) panel.inert = !active;
-      });
+    const marqueeTrack = document.querySelector('[data-marquee-track]');
+    if (marqueeTrack) {
+      const items = SKILLS.flatMap((group) => group.items);
+      const groupHtml = items.map((skill) => `<span class="marquee__item">${chipIcon(skill.icon)}<span>${skill.name}</span></span>`).join('');
+      marqueeTrack.innerHTML = `<div class="marquee__group">${groupHtml}</div><div class="marquee__group marquee__group--dup">${groupHtml}</div>`;
     }
 
-    filters.forEach((button, index) => {
-      button.addEventListener('click', () => setSkillFilter(button.dataset.skillFilter));
+    const chips = Array.from(skillsRoot.querySelectorAll('.skill-chip'));
+    if (!('IntersectionObserver' in window) || reduceMotion) {
+      chips.forEach((chip) => chip.classList.add('is-visible'));
+    } else {
+      const chipObserver = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -24px 0px' });
+      chips.forEach((chip) => chipObserver.observe(chip));
+    }
+  }
 
-      button.addEventListener('keydown', (event) => {
-        const keys = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'];
-        if (!keys.includes(event.key)) return;
-        event.preventDefault();
-
-        let nextIndex = index;
-        if (event.key === 'Home') nextIndex = 0;
-        else if (event.key === 'End') nextIndex = filters.length - 1;
-        else if (event.key === 'ArrowRight' || event.key === 'ArrowDown') nextIndex = (index + 1) % filters.length;
-        else nextIndex = (index - 1 + filters.length) % filters.length;
-
-        const nextButton = filters[nextIndex];
-        setSkillFilter(nextButton.dataset.skillFilter);
-        nextButton.focus();
+  /* ---------- Project filters ---------- */
+  const projectFilters = document.querySelector('[data-project-filters]');
+  const projectGrid = document.getElementById('projects-grid');
+  if (projectFilters && projectGrid) {
+    const filterButtons = Array.from(projectFilters.querySelectorAll('button[data-filter]'));
+    const projectItems = Array.from(projectGrid.children);
+    const applyProjectFilter = (filter) => {
+      filterButtons.forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
       });
+      projectItems.forEach((item) => {
+        const categories = (item.dataset.categories || '').split(' ');
+        item.hidden = filter !== 'all' && !categories.includes(filter);
+      });
+    };
+    filterButtons.forEach((button) => {
+      button.addEventListener('click', () => applyProjectFilter(button.dataset.filter));
     });
-
-    setSkillFilter('known');
   }
 
   /* ==========================================================================
@@ -192,7 +179,7 @@ const SKILLS = [
     document.addEventListener('click', (e) => {
       if (menu.classList.contains('is-open') && !e.target.closest('.nav')) setMenu(false);
     });
-    window.matchMedia('(min-width: 761px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
+    window.matchMedia('(min-width: 921px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
   }
 
   /* ==========================================================================
@@ -222,158 +209,156 @@ const SKILLS = [
   }
 
   /* ==========================================================================
-     Hero typing animation
-     One async state machine types the hero from empty, one character at a
-     time, then erases it and loops forever. No overlapping timers.
+     Hero headline — words slide in once via CSS (see .typer__word).
+     The Three.js background lives in three-scene.js and reacts to the pointer.
      ========================================================================== */
-  const HERO = {
-    greeting: "Hi, I'm",
-    name: 'Fazal-E-Rabbi Abbasi',
-    prefix: "I'm a ",
-    roles: [
-      'Python Developer',
-      'Backend Developer',
-      'Aspiring Platform Engineer',
-      'Linux & Docker Enthusiast',
-    ],
-    typeMs: 90,
-    eraseMs: 50,
-    afterGreetingMs: 400,
-    afterNameMs: 700,
-    roleHoldMs: 2000,
-    emptyMs: 600,
-  };
-
-  function initHeroTyping() {
-    const parts = {
-      greeting: document.querySelector('[data-typer="greet"]'),
-      name: document.querySelector('[data-typer="name"]'),
-      prefix: document.querySelector('[data-typer="prefix"]'),
-      role: document.querySelector('[data-typer="role"]'),
-    };
-    const cursor = document.querySelector('.typer__cursor');
-    if (Object.values(parts).some((el) => !el) || !cursor) return;
-
-    /** Put the single cursor at the end of the line that owns `el`. */
-    function moveCursorTo(el) {
-      el.closest('.typer__line').appendChild(cursor);
-    }
-
-    async function typeText(el, text, ms = HERO.typeMs) {
-      for (const char of text) {
-        el.textContent += char;
-        await sleep(ms);
-      }
-    }
-
-    async function eraseText(el, ms = HERO.eraseMs) {
-      while (el.textContent.length > 0) {
-        el.textContent = el.textContent.slice(0, -1);
-        await sleep(ms);
-      }
-    }
-
-    // The first pass runs at ~60% speed so the headline reaches its full
-    // size (and LCP) sooner; later loops keep the relaxed readable pace.
-    let firstPass = true;
-
-    async function runTypingLoop() {
-      for (;;) {
-        const typeMs = firstPass ? HERO.typeMs * 0.6 : HERO.typeMs;
-        const eraseMs = firstPass ? HERO.eraseMs * 0.6 : HERO.eraseMs;
-
-        // 1. Greeting, then a short pause.
-        moveCursorTo(parts.greeting);
-        await typeText(parts.greeting, HERO.greeting, typeMs);
-        await sleep(HERO.afterGreetingMs);
-
-        // 2. Name on its own line, then a longer pause.
-        moveCursorTo(parts.name);
-        await typeText(parts.name, HERO.name, typeMs);
-        await sleep(HERO.afterNameMs);
-
-        // 3. "I'm a " stays in place while each role is typed, held and erased.
-        moveCursorTo(parts.role);
-        await typeText(parts.prefix, HERO.prefix, typeMs);
-        for (const role of HERO.roles) {
-          await typeText(parts.role, role, typeMs);
-          await sleep(HERO.roleHoldMs);
-          await eraseText(parts.role, eraseMs);
-        }
-
-        // 4. Clear the prefix, name and greeting, then restart from empty.
-        await eraseText(parts.prefix, eraseMs);
-        moveCursorTo(parts.name);
-        await eraseText(parts.name, eraseMs);
-        moveCursorTo(parts.greeting);
-        await eraseText(parts.greeting, eraseMs);
-        await sleep(HERO.emptyMs);
-
-        firstPass = false;
-      }
-    }
-
-    runTypingLoop();
-  }
-
-  initHeroTyping();
 
   /* ==========================================================================
-     CSS 3D tilt (desktop / fine pointer only)
+     Motion system
+     Only transform/opacity are animated. Nothing here runs when the visitor
+     prefers reduced motion, leaving content static and fully visible.
      ========================================================================== */
-  function initTilt(el, maxDeg) {
-    let frame = 0;
-    let pending = null;
-
-    function apply() {
-      frame = 0;
-      if (!pending) return;
-      const { px, py } = pending;               // -0.5 .. 0.5
-      const ry = px * 2 * maxDeg;
-      const rx = -py * 2 * maxDeg;
-      el.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
-      el.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
-      // Shadow drifts opposite to the tilt so the light source feels fixed.
-      el.style.setProperty('--sx', `${(-ry * 1.4).toFixed(1)}px`);
-      el.style.setProperty('--sy', `${(14 + rx * 1.4).toFixed(1)}px`);
-    }
-
-    el.addEventListener('pointerenter', () => el.classList.add('is-tilting'));
-    el.addEventListener('pointermove', (e) => {
-      const r = el.getBoundingClientRect();
-      pending = { px: (e.clientX - r.left) / r.width - 0.5, py: (e.clientY - r.top) / r.height - 0.5 };
-      if (!frame) frame = requestAnimationFrame(apply);
-    });
-    el.addEventListener('pointerleave', () => {
-      if (frame) cancelAnimationFrame(frame);
-      frame = 0;
-      pending = null;
-      el.classList.remove('is-tilting');
-      ['--rx', '--ry', '--sx', '--sy'].forEach((p) => el.style.removeProperty(p));
-    });
-  }
-
-  if (hasFinePointer) {
-    document.querySelectorAll('[data-tilt]').forEach((el) => {
-      initTilt(el, el.classList.contains('photo') ? 7 : 6);
-    });
-  }
-
-  /* ==========================================================================
-     Fade-up on scroll
-     ========================================================================== */
-  const revealEls = document.querySelectorAll('.reveal');
-  if (!('IntersectionObserver' in window)) {
-    revealEls.forEach((el) => el.classList.add('is-visible'));
-  } else {
-    const revealObserver = new IntersectionObserver((entries, obs) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-visible');
-        obs.unobserve(entry.target);
+  if (!reduceMotion) {
+    /* ---------- Scroll reveal + 60ms child stagger ---------- */
+    const staggerGroups = Array.from(document.querySelectorAll('[data-stagger]'));
+    staggerGroups.forEach((group) => {
+      Array.from(group.children).forEach((child, index) => {
+        child.style.setProperty('--si', String(index));
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    revealEls.forEach((el) => revealObserver.observe(el));
+    });
+    document.querySelectorAll('.section > .container').forEach((container) => {
+      let order = 0;
+      Array.from(container.children).forEach((child) => {
+        if (!child.classList.contains('reveal') && !child.hasAttribute('data-stagger')) return;
+        child.style.setProperty('--rd', `${order * 60}ms`);
+        order += 1;
+      });
+    });
+
+    const revealTargets = document.querySelectorAll('.reveal, [data-stagger]');
+    if ('IntersectionObserver' in window) {
+      // Hide only now that the observer is wired up, so content stays visible if JS fails.
+      document.documentElement.classList.add('motion-ready');
+      const revealObserver = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      revealTargets.forEach((el) => revealObserver.observe(el));
+    } else {
+      revealTargets.forEach((el) => el.classList.add('is-visible'));
+    }
+
+    if (hasFinePointer) {
+      /* ---------- 3D tilt + cursor spotlight (fine pointers only) ---------- */
+      document.querySelectorAll('[data-tilt]').forEach((el) => {
+        const maxDeg = el.classList.contains('photo') ? 7 : 6;
+        let frame = 0;
+        let pending = null;
+
+        const applyTilt = () => {
+          frame = 0;
+          if (!pending) return;
+          const { px, py, x, y } = pending;
+          el.style.setProperty('--rx', `${(-py * 2 * maxDeg).toFixed(2)}deg`);
+          el.style.setProperty('--ry', `${(px * 2 * maxDeg).toFixed(2)}deg`);
+          el.style.setProperty('--mx', `${x.toFixed(1)}px`);
+          el.style.setProperty('--my', `${y.toFixed(1)}px`);
+        };
+
+        el.addEventListener('pointerenter', (e) => {
+          if (e.pointerType === 'mouse') el.classList.add('is-tilting');
+        });
+        el.addEventListener('pointermove', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          const r = el.getBoundingClientRect();
+          const x = e.clientX - r.left;
+          const y = e.clientY - r.top;
+          pending = { px: x / r.width - 0.5, py: y / r.height - 0.5, x, y };
+          if (!frame) frame = requestAnimationFrame(applyTilt);
+        });
+        el.addEventListener('pointerleave', () => {
+          if (frame) cancelAnimationFrame(frame);
+          frame = 0;
+          pending = null;
+          el.classList.remove('is-tilting');
+          ['--rx', '--ry', '--mx', '--my'].forEach((prop) => el.style.removeProperty(prop));
+        });
+      });
+
+      /* ---------- Subtle magnetic pull on buttons ---------- */
+      document.querySelectorAll('.btn').forEach((el) => {
+        let frame = 0;
+        let target = { x: 0, y: 0 };
+        const applyPull = () => {
+          frame = 0;
+          el.style.setProperty('--mag-x', `${target.x.toFixed(1)}px`);
+          el.style.setProperty('--mag-y', `${target.y.toFixed(1)}px`);
+        };
+        const resetPull = () => {
+          if (frame) cancelAnimationFrame(frame);
+          frame = 0;
+          el.style.removeProperty('--mag-x');
+          el.style.removeProperty('--mag-y');
+        };
+        el.addEventListener('pointermove', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          const r = el.getBoundingClientRect();
+          const dx = e.clientX - (r.left + r.width / 2);
+          const dy = e.clientY - (r.top + r.height / 2);
+          target = {
+            x: Math.max(-6, Math.min(6, dx * 0.22)),
+            y: Math.max(-6, Math.min(6, dy * 0.22)),
+          };
+          if (!frame) frame = requestAnimationFrame(applyPull);
+        });
+        el.addEventListener('pointerleave', resetPull);
+        el.addEventListener('blur', resetPull);
+      });
+
+      /* ---------- Optional desktop cursor dot (real cursor never hidden) ---------- */
+      const dot = document.createElement('div');
+      dot.className = 'cursor-dot';
+      dot.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(dot);
+      let dotFrame = 0;
+      let dotX = 0;
+      let dotY = 0;
+      const drawDot = () => {
+        dotFrame = 0;
+        dot.style.transform = `translate3d(${dotX}px, ${dotY}px, 0) translate(-50%, -50%)`;
+        dot.classList.add('is-visible');
+      };
+      window.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        dotX = e.clientX;
+        dotY = e.clientY;
+        if (!dotFrame) dotFrame = requestAnimationFrame(drawDot);
+      }, { passive: true });
+      document.documentElement.addEventListener('pointerleave', () => dot.classList.remove('is-visible'));
+    }
+
+    /* ---------- Slim scroll progress bar ---------- */
+    const progress = document.getElementById('scroll-progress');
+    if (progress) {
+      progress.hidden = false;
+      const bar = progress.firstElementChild;
+      let progressFrame = 0;
+      const updateProgress = () => {
+        progressFrame = 0;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+        bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      };
+      const queueProgress = () => {
+        if (!progressFrame) progressFrame = requestAnimationFrame(updateProgress);
+      };
+      window.addEventListener('scroll', queueProgress, { passive: true });
+      window.addEventListener('resize', queueProgress);
+      updateProgress();
+    }
   }
 
   /* ==========================================================================
@@ -383,8 +368,15 @@ const SKILLS = [
   const ghRoot = document.getElementById('gh-root');
   if (ghRoot && 'fetch' in window) {
     const GH_USER = 'Rabiabbasi66';
-    const GH_CACHE_KEY = 'portfolio-gh-cache';
+    const GH_CACHE_KEY = 'portfolio-gh-cache-v2';
     const GH_CACHE_TTL = 30 * 60 * 1000; // 30 min — GitHub's anonymous rate limit is 60/hr
+    const PINNED_REPOS = [
+      'devops-monitor-pro',
+      'Agriscan-3D-frontend',
+      'Chat-app',
+      'Fazal-Rabbi-Abbasi-Website',
+    ];
+    const GH_REPO_LIMIT = 6;
     const LANG_COLORS = {
       JavaScript: '#f1e05a', TypeScript: '#3178c6', Python: '#3572A5',
       HTML: '#e34c26', CSS: '#563d7c', Dockerfile: '#384d54',
@@ -419,13 +411,27 @@ const SKILLS = [
           <span class="gh__viewall">View profile →</span>
         </a>`;
 
-      const items = repos.map((r) => {
+      const pinnedKeys = new Set(PINNED_REPOS.map((name) => name.toLowerCase()));
+      const byName = new Map(repos.map((r) => [r.name.toLowerCase(), r]));
+      const pinned = PINNED_REPOS
+        .map((name) => byName.get(name.toLowerCase()))
+        .filter(Boolean)
+        .map((r) => ({ ...r, isPinned: true }));
+      const recent = repos
+        .filter((r) => !pinnedKeys.has(r.name.toLowerCase()))
+        .slice(0, Math.max(0, GH_REPO_LIMIT - pinned.length));
+      const displayRepos = [...pinned, ...recent];
+
+      const items = displayRepos.map((r) => {
         const lang = r.language || '';
         const dot = lang ? `<i class="gh__dot" style="background:${LANG_COLORS[lang] || '#8b949e'}"></i>` : '';
         return `
         <li>
           <a class="gh__repo" href="${esc(r.html_url)}" target="_blank" rel="noopener noreferrer">
-            <span class="gh__repo-name">${esc(r.name)}</span>
+            <span class="gh__repo-head">
+              <span class="gh__repo-name">${esc(r.name)}</span>
+              ${r.isPinned ? '<span class="gh__pin mono">Pinned</span>' : ''}
+            </span>
             <span class="gh__repo-desc">${esc(r.description || 'No description provided.')}</span>
             <span class="gh__repo-meta">
               ${lang ? `<span class="gh__lang">${dot}${esc(lang)}</span>` : ''}
@@ -441,14 +447,14 @@ const SKILLS = [
 
     function renderGitHubError() {
       ghRoot.innerHTML = `
-        <p class="gh__error">Couldn't load GitHub activity right now (rate limit?).
-        <a href="https://github.com/${GH_USER}" target="_blank" rel="noopener noreferrer">View my GitHub profile →</a></p>`;
+        <p class="gh__error">Live GitHub activity could not load right now — GitHub may be rate-limiting the API.
+        <a href="https://github.com/${GH_USER}" target="_blank" rel="noopener noreferrer">Open my GitHub profile</a></p>`;
     }
 
     async function loadGitHub() {
       try {
         const cached = JSON.parse(localStorage.getItem(GH_CACHE_KEY) || 'null');
-        if (cached && Date.now() - cached.ts < GH_CACHE_TTL) {
+        if (cached && cached.user && Array.isArray(cached.repos) && Date.now() - cached.ts < GH_CACHE_TTL) {
           renderGitHub(cached.user, cached.repos);
           return;
         }
@@ -460,7 +466,14 @@ const SKILLS = [
         const user = await userRes.json();
         const repos = (await reposRes.json())
           .filter((r) => !r.fork)
-          .slice(0, 6);
+          .map((r) => ({
+            name: r.name,
+            description: r.description,
+            html_url: r.html_url,
+            language: r.language,
+            stargazers_count: r.stargazers_count,
+            pushed_at: r.pushed_at,
+          }));
         try {
           localStorage.setItem(GH_CACHE_KEY, JSON.stringify({ user, repos, ts: Date.now() }));
         } catch (e) {}
@@ -498,7 +511,7 @@ const SKILLS = [
   }
 
   /* ==========================================================================
-     Contact form (posts to the existing FastAPI backend)
+     Contact form (posts to the existing FastAPI service)
      ========================================================================== */
   const API_BASE_URL = 'https://fazal-rabbi-abbasi-website-dcbx.vercel.app';
   const form = document.getElementById('contact-form');
@@ -529,6 +542,12 @@ const SKILLS = [
   if (form) {
     const fields = { name: form.elements.name, email: form.elements.email, message: form.elements.message };
     const submit = form.querySelector('button[type="submit"]');
+    const MIN_FILL_TIME_MS = 2000;
+    const formReadyAt = Date.now();
+    let firstInteractionAt = 0;
+    const markStarted = () => { if (!firstInteractionAt) firstInteractionAt = Date.now(); };
+    form.addEventListener('focusin', markStarted);
+    form.addEventListener('input', markStarted);
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -539,11 +558,17 @@ const SKILLS = [
         return;
       }
 
+      const fillTime = Date.now() - (firstInteractionAt || formReadyAt);
+      if (fillTime < MIN_FILL_TIME_MS) {
+        setStatus('Please wait a moment before sending your message.', 'error');
+        return;
+      }
+
       const name = fields.name.value.trim();
       const payload = {
         name,
         email: fields.email.value.trim(),
-        subject: `Portfolio message from ${name}`, // backend schema requires a subject
+        subject: `Portfolio message from ${name}`, // API schema requires a subject
         message: fields.message.value.trim(),
         website: (form.elements.website && form.elements.website.value) || '', // honeypot
       };
@@ -561,11 +586,23 @@ const SKILLS = [
         });
         const data = await res.json().catch(() => ({}));
         if (res.ok && data.success !== false) {
-          setStatus('Thanks, your message was sent. I will get back to you soon.', 'success');
+          setStatus('Thanks, your message was sent successfully. I will get back to you soon.', 'success');
           form.reset();
           Object.values(fields).forEach((f) => f.removeAttribute('aria-invalid'));
+        } else if (res.status === 429) {
+          setStatus('Too many messages sent. Please wait a minute and try again.', 'error');
+        } else if (Array.isArray(data.detail) && data.detail.length) {
+          const first = data.detail[0];
+          const field = Array.isArray(first.loc) ? first.loc[first.loc.length - 1] : '';
+          const validationMessages = {
+            name: 'Please enter a name between 2 and 100 characters.',
+            email: 'Please enter a valid email address.',
+            message: 'Please write a message between 10 and 2000 characters.',
+            subject: 'Please enter a valid subject.',
+          };
+          setStatus(validationMessages[field] || 'Please check the form and try again.', 'error');
         } else {
-          const detail = typeof data.detail === 'string' ? data.detail : data.message;
+          const detail = typeof data.detail === 'string' ? data.detail : (data.error || data.message);
           setStatus(detail || 'Something went wrong. Please use the email link above or message me on WhatsApp.', 'error');
         }
       } catch {

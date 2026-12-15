@@ -1,7 +1,9 @@
 ﻿from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from slowapi.errors import RateLimitExceeded
 
 from app.database import connect_to_mongo, close_mongo_connection
 from app.routes import (
@@ -11,6 +13,7 @@ from app.routes import (
     skills_router,
     services_router,
 )
+from app.utils.rate_limit import limiter
 
 # =====================================================
 # LIFESPAN
@@ -32,6 +35,15 @@ app = FastAPI(
     version="1.0.0",
     lifespan=lifespan,
 )
+app.state.limiter = limiter
+
+
+@app.exception_handler(RateLimitExceeded)
+async def rate_limit_exceeded_handler(request: Request, exc: RateLimitExceeded):
+    return JSONResponse(
+        status_code=429,
+        content={"detail": "Too many messages sent from this IP. Please wait a minute and try again."},
+    )
 
 # =====================================================
 # CORS

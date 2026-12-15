@@ -162,6 +162,7 @@ function init() {
   const eased = { x: 0, y: 0 };
   if (finePointer && !reducedMotion) {
     window.addEventListener('pointermove', (e) => {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
       pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
       pointer.y = (e.clientY / window.innerHeight) * 2 - 1;
     }, { passive: true });
