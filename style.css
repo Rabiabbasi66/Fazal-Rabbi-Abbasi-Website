@@ -512,9 +512,29 @@ h1, h2, h3, p, figure { margin: 0; }
   line-height: 1.45;
   min-height: 1.55em;
 }
-.typer__role-text { color: var(--accent-ink); }
+.typer__role-rotator {
+  display: inline-grid;
+  max-width: 100%;
+}
+/* All roles share one grid cell so the line height never changes while cycling. */
+.typer__role-item {
+  grid-area: 1 / 1;
+  color: var(--accent-ink);
+  opacity: 0;
+  transform: translate3d(0, 0.55em, 0);
+  transition: opacity 0.34s var(--ease), transform 0.4s var(--ease);
+  will-change: transform, opacity;
+}
+.typer__role-item.is-active {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+.typer__role-item.is-leaving {
+  opacity: 0;
+  transform: translate3d(0, -0.55em, 0);
+}
 
-/* Words slide in once on load: 13 words x 36ms + 340ms = 772ms total. */
+/* First role's words slide in once on load: 10 words x 36ms + 340ms = 700ms. */
 .typer__word {
   display: inline-block;
   opacity: 0;
@@ -843,15 +863,6 @@ h1, h2, h3, p, figure { margin: 0; }
   -webkit-box-orient: clamp;
   overflow: hidden;
 }
-.gh__stats {
-  display: flex;
-  gap: 18px;
-  margin-top: 10px;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--muted-ink);
-}
-.gh__stats strong { color: var(--text); font-weight: 600; }
 .gh__viewall {
   margin-left: auto;
   flex: none;

@@ -209,9 +209,26 @@ const SKILLS = [
   }
 
   /* ==========================================================================
-     Hero headline — words slide in once via CSS (see .typer__word).
+     Hero headline — words slide in once via CSS (see .typer__word), then
+     the role line cycles through fields with transform/opacity only.
      The Three.js background lives in three-scene.js and reacts to the pointer.
      ========================================================================== */
+  const roleRotator = document.querySelector('[data-role-rotator]');
+  if (roleRotator && !reduceMotion) {
+    const roles = Array.from(roleRotator.querySelectorAll('.typer__role-item'));
+    if (roles.length > 1) {
+      let activeIndex = 0;
+      window.setInterval(() => {
+        const current = roles[activeIndex];
+        activeIndex = (activeIndex + 1) % roles.length;
+        const next = roles[activeIndex];
+        current.classList.remove('is-active');
+        current.classList.add('is-leaving');
+        next.classList.add('is-active');
+        window.setTimeout(() => current.classList.remove('is-leaving'), 420);
+      }, 2600);
+    }
+  }
 
   /* ==========================================================================
      Motion system
@@ -403,10 +420,6 @@ const SKILLS = [
             <span class="gh__name">${esc(user.name || GH_USER)}</span>
             <span class="gh__handle">@${GH_USER}</span>
             ${user.bio ? `<span class="gh__bio">${esc(user.bio)}</span>` : ''}
-            <span class="gh__stats">
-              <span><strong>${user.public_repos}</strong> public repos</span>
-              <span><strong>${user.followers}</strong> followers</span>
-            </span>
           </span>
           <span class="gh__viewall">View profile →</span>
         </a>`;
