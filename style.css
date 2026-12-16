@@ -1476,6 +1476,8 @@ h1, h2, h3, p, figure { margin: 0; }
     border-radius: var(--radius);
   }
   .chat-msg { max-width: 92%; }
+  /* Keep footer text clear of the fixed chat launcher. */
+  .footer { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
 }
 
 /* ==========================================================================
