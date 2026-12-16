@@ -19,7 +19,7 @@ Based in Abbottabad, Pakistan. Languages: English, Urdu.
 
 I build production-level web applications end to end, from responsive interfaces in HTML, CSS, JavaScript and React to APIs with FastAPI and data layers in MongoDB, MySQL and Redis. I also know Flutter and React Native, and I package and ship with Docker, Nginx, GitHub Actions, Vercel, Netlify, Streamlit and Modal.
 
-On the AI side, I understand how LLMs work — tokens, next-token prediction, context windows and hallucination — and work with prompt engineering. I have not built a RAG-based chatbot yet and do not list RAG as a skill. I use AI tools to design, code, debug and review faster while I own the architecture and verify the result.
+On the AI side, I understand how LLMs work — tokens, next-token prediction, context windows and hallucination — and work with prompt engineering. I built and deployed a RAG-based portfolio chatbot, though I still do not list RAG as a skill. I use AI tools to design, code, debug and review faster while I own the architecture and verify the result.
 
 ### Quick facts
 
@@ -107,10 +107,35 @@ A single-page portfolio written in plain HTML, CSS and JavaScript, with no front
 - Contact form with client-side validation and a FastAPI and MongoDB service
 - Email address assembled on click rather than exposed as a plain `mailto:` link in the HTML
 - Three.js background paused when the hero is off-screen or the tab is hidden
+- Includes a RAG chatbot that answers questions about me.
 
 **Stack:** HTML, CSS, JavaScript, Three.js, FastAPI, Python, MongoDB, Vercel.
 
 **Links:** [Live site](https://fazal-rabbi-abbasi-website.vercel.app/) · [GitHub repository](https://github.com/Rabiabbasi66/Fazal-Rabbi-Abbasi-Website)
+
+---
+
+## RAG chatbot
+
+The live site has a floating **Ask about Fazal** chat widget. It sends questions to the FastAPI endpoint at `POST /api/chat`; the backend searches the portfolio knowledge base and streams an answer back to the browser.
+
+How it works, in plain words:
+
+1. **Chunking:** `ingest.py` reads the Markdown files in `knowledge/` by heading and breaks long sections into small pieces of about 400 tokens with a 50-token overlap, so each piece stays focused but keeps context.
+2. **Embeddings:** every chunk is turned into a 768-number vector with Gemini `gemini-embedding-001` and saved in `backend/kb.json` along with its source file and heading.
+3. **Top-5 retrieval:** the question is embedded the same way, compared with every stored chunk by cosine similarity, and the five closest chunks above the similarity threshold are selected.
+4. **Grounded prompt:** those five chunks are sent to the Gemini chat model with instructions to answer only from the retrieved text and say when the answer is not in the knowledge base. This keeps answers tied to my real portfolio content instead of guessing.
+5. **Streaming:** the backend sends Server-Sent Events (`token`, `sources`, `done`) as the answer is generated, so the widget shows words immediately and displays source chips for the chunks used.
+
+### Updating the knowledge base
+
+Edit or add files in `knowledge/`, then from the repo root run:
+
+```bash
+python ingest.py
+```
+
+This reads `GEMINI_API_KEY` from `backend/.env` (or the environment) and rebuilds `backend/kb.json`. Commit the changed knowledge files together with the rebuilt `backend/kb.json` and push to `main`; Vercel redeploys the backend with the new embeddings. Changing `knowledge/` alone does not update the live chatbot until `python ingest.py` is run. For an offline test run, use `python ingest.py --provider local`.
 
 ---
 
