@@ -172,6 +172,7 @@
   });
 
   function autoResize() {
+    if (panel.hidden) return;
     input.style.height = 'auto';
     input.style.height = `${Math.min(input.scrollHeight, 110)}px`;
   }
@@ -364,6 +365,5 @@
     });
   });
 
-  autoResize();
   updateSendState();
 })();
