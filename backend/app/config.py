@@ -42,6 +42,16 @@ class Settings(BaseSettings):
     # Admin
     ADMIN_EMAIL: str = ""
 
+    # RAG chat assistant (keys come from environment variables only)
+    GEMINI_API_KEY: str = ""
+    GEMINI_EMBEDDING_MODEL: str = "gemini-embedding-001"
+    GEMINI_CHAT_MODEL: str = "gemini-3.5-flash-lite"
+    CHAT_TOP_K: int = 5
+    CHAT_MAX_INPUT_CHARS: int = 500
+    CHAT_DAILY_LIMIT: int = 200
+    CHAT_TIMEOUT_SECONDS: float = 25.0
+    CHAT_MAX_OUTPUT_TOKENS: int = 350
+
     model_config = ConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",

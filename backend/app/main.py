@@ -12,6 +12,7 @@ from app.routes import (
     projects_router,
     skills_router,
     services_router,
+    chat_router,
 )
 from app.utils.rate_limit import limiter
 
@@ -42,7 +43,7 @@ app.state.limiter = limiter
 async def rate_limit_exceeded_handler(request: Request, exc: RateLimitExceeded):
     return JSONResponse(
         status_code=429,
-        content={"detail": "Too many messages sent from this IP. Please wait a minute and try again."},
+        content={"detail": "Too many requests from this IP. Please wait a minute and try again."},
     )
 
 # =====================================================
@@ -100,6 +101,7 @@ app.include_router(contact_router)
 app.include_router(projects_router)
 app.include_router(skills_router)
 app.include_router(services_router)
+app.include_router(chat_router)
 
 
 # =====================================================

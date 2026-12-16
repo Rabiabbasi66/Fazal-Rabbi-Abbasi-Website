@@ -16,9 +16,11 @@ email-validator==2.1.0
 fastapi==0.109.0
 h11==0.16.0
 httptools==0.8.0
+httpx==0.27.2
 idna==3.18
 limits==5.8.0
 motor==3.3.2
+numpy==2.2.6
 packaging==26.2
 passlib==1.7.4
 pillow==10.2.0
