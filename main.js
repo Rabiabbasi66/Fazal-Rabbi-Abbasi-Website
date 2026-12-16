@@ -250,8 +250,12 @@ const SKILLS = [
       }
     };
 
-    roleTyper.textContent = '';
-    window.setTimeout(tick, 350);
+    if (reduceMotion) {
+      roleTyper.textContent = ROLES[0];
+    } else {
+      roleTyper.textContent = '';
+      window.setTimeout(tick, 350);
+    }
   }
 
   /* ==========================================================================

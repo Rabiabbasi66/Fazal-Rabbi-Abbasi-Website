@@ -1,7 +1,8 @@
 /* ==========================================================================
-   three-scene.js — subtle hero background
+   three-scene.js — subtle hero background (desktop, fine pointer only)
    A few matte shapes floating slowly with gentle mouse parallax.
    Pauses when the hero is off-screen or the tab is hidden.
+   Loaded by index.html only on wide screens with reduced motion off.
    ========================================================================== */
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js';
 

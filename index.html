@@ -67,7 +67,7 @@
   <link rel="preload" href="images/fazal-480.webp" as="image" type="image/webp">
   <!-- Three.js is decorative and loads after `load`; preconnect warms the CDN connection -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="style.css?v=20">
+  <link rel="stylesheet" href="style.css?v=21">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -78,9 +78,10 @@
   <!-- ============ NAVBAR ============ -->
   <header class="nav" id="nav">
     <div class="container nav__inner">
-      <a href="#home" class="brand" aria-label="Fazal-E-Rabbi Abbasi, Full Stack Web Developer &amp; AI Engineer, back to top" title="Fazal-E-Rabbi Abbasi — Full Stack Web Developer &amp; AI Engineer">
+      <a href="#home" class="brand" title="Fazal-E-Rabbi Abbasi — Full Stack Web Developer &amp; AI Engineer">
         <span class="brand__mark" aria-hidden="true">FRA</span>
         <span class="brand__name">Fazal-E-Rabbi Abbasi</span>
+        <span class="sr-only">— back to top</span>
       </a>
 
       <button class="nav__toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
@@ -161,7 +162,7 @@
 
           <div class="hero__actions">
             <a href="#projects" class="btn btn--primary">View Projects</a>
-            <a href="fazalrabbiabbasicv.pdf" class="btn btn--outline" download="Fazal_Rabbi_Abbasi_CV.pdf">
+            <a href="Fazal_Rabbi_Abbasi_CV.pdf" class="btn btn--outline" download="Fazal_Rabbi_Abbasi_CV.pdf">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Download CV
             </a>
@@ -286,7 +287,7 @@
               </div>
               <div class="card__body">
                 <h3 class="card__title">AgriScan 3D <span class="card__badge mono">Final Year Project</span></h3>
-                <p class="card__desc">AI-powered plant disease detection from drone and plant images: YOLOv8 model, FastAPI + MongoDB backend and a WebGPU 3D field map.</p>
+                <p class="card__desc">AI-assisted plant disease detection from drone and plant images: YOLOv8 model, FastAPI + MongoDB backend and an interactive Three.js 3D field map.</p>
                 <div class="case">
                   <p class="case__row"><span class="case__label mono">Problem</span><span class="case__text">Scouting crops for disease means walking fields — early detection needs per-plant detail at scale.</span></p>
                   <p class="case__row"><span class="case__label mono">Built</span><span class="case__text">A crop image is classified with Ultralytics YOLOv8 and projected as a marker on an interactive Three.js field map, with FastAPI and MongoDB handling predictions and history.</span></p>
@@ -310,14 +311,14 @@
               </div>
               <div class="card__body">
                 <h3 class="card__title">AI Chat Application</h3>
-                <p class="card__desc">AI-powered chat application with real-time messaging, accounts and conversation history.</p>
+                <p class="card__desc">Real-time chat application with accounts, conversation history and a mock AI reply service.</p>
                 <div class="case">
-                  <p class="case__row"><span class="case__label mono">Problem</span><span class="case__text">Chat UIs feel dead when responses lag — the goal was real-time, streaming-feel conversations.</span></p>
-                  <p class="case__row"><span class="case__label mono">Built</span><span class="case__text">A FastAPI and MongoDB chat app with JWT accounts, WebSocket messaging and an AI reply service designed to be swapped for a hosted LLM.</span></p>
-                  <p class="case__row case__row--result"><span class="case__label mono">Result</span><span class="case__text">Responsive chatbot with real-time message delivery.</span></p>
+                  <p class="case__row"><span class="case__label mono">Problem</span><span class="case__text">Chat UIs feel dead when responses lag — the goal was real-time conversations with saved history.</span></p>
+                  <p class="case__row"><span class="case__label mono">Built</span><span class="case__text">A vanilla JavaScript frontend with a FastAPI and MongoDB backend, JWT accounts, WebSocket messaging and a mock AI reply service designed to be swapped for a hosted LLM.</span></p>
+                  <p class="case__row case__row--result"><span class="case__label mono">Result</span><span class="case__text">Real-time chat app with accounts and message history.</span></p>
                 </div>
                 <ul class="tags" aria-label="Tech stack">
-                  <li>AI / LLM</li><li>React</li><li>FastAPI</li><li>WebSockets</li>
+                  <li>JavaScript</li><li>FastAPI</li><li>WebSockets</li><li>MongoDB</li><li>JWT</li><li>Mock AI</li>
                 </ul>
                 <div class="card__links">
                   <a href="https://chat-app-steel-alpha.vercel.app/" target="_blank" rel="noopener noreferrer">Live<span class="sr-only"> demo of AI Chat Application</span></a>
@@ -447,7 +448,7 @@
         <header class="section__head" data-stagger>
           <p class="eyebrow mono">06 / CONTACT</p>
           <h2 class="section__title" id="contact-title">Let's build something</h2>
-          <p class="section__lead">Open to internships, freelance projects and full-time roles. Reach me by email, WhatsApp or the form below.</p>
+          <p class="section__lead">Open to internships, entry-level roles and freelance projects. Reach me by email, WhatsApp or the form below.</p>
         </header>
 
         <div class="contact" data-stagger>
@@ -600,13 +601,17 @@
     </section>
   </div>
 
-  <script src="main.js?v=24" defer></script>
+  <script src="main.js?v=25" defer></script>
   <script src="chat.js?v=1" defer></script>
   <script>
     // The 3D hero is decorative: fetch three.js + WebGL init only after the
     // page has loaded and the main thread is idle, so it never competes with
     // first paint, fonts or the typing headline.
     window.addEventListener('load', () => {
+      const enabled = window.matchMedia('(min-width: 861px) and (hover: hover) and (pointer: fine)').matches
+        && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        && !(navigator.connection && navigator.connection.saveData);
+      if (!enabled) return;
       const start = () => { import('./three-scene.js'); };
       if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 1500 });
       else setTimeout(start, 300);
