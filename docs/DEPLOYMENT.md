@@ -22,7 +22,6 @@ Copy `backend/.env.example` to `backend/.env` for local development. The same na
 | `REFRESH_TOKEN_EXPIRE_DAYS` | Refresh token lifetime | `7` |
 | `ENVIRONMENT` | Runtime mode | `production`; set `development` locally to allow localhost CORS origins |
 | `DEBUG` | Debug mode / API docs | `false`; docs are disabled unless true |
-| `CORS_ORIGINS` | Optional comma-separated override | Leave empty. Production allows only `https://fazal-rabbi-abbasi-website.vercel.app`; localhost origins are added only in development. |
 | `SMTP_HOST` / `SMTP_PORT` | SMTP server | `smtp.gmail.com` / `587` |
 | `SMTP_USER` / `SMTP_PASSWORD` | SMTP credentials (Gmail app password) | Set in env vars only |
 | `SMTP_FROM` | From address | Usually same as `SMTP_USER` |

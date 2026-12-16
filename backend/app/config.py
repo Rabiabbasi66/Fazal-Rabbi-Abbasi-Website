@@ -22,8 +22,6 @@ class Settings(BaseSettings):
     ENVIRONMENT: str = "production"
     DEBUG: bool = False
 
-    # CORS (leave empty to use the safe defaults in app.main)
-    CORS_ORIGINS: str = ""
 
     # MongoDB
     MONGODB_URL: str = "mongodb://localhost:27017"

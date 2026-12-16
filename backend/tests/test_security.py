@@ -112,13 +112,16 @@ def test_cors_allows_only_canonical_site_in_production():
 
 def test_localhost_cors_only_in_development(monkeypatch):
     monkeypatch.setattr(settings, "ENVIRONMENT", "production")
-    monkeypatch.setattr(settings, "CORS_ORIGINS", "")
     assert get_cors_origins() == ["https://fazal-rabbi-abbasi-website.vercel.app"]
 
     monkeypatch.setattr(settings, "ENVIRONMENT", "development")
     origins = get_cors_origins()
     assert "https://fazal-rabbi-abbasi-website.vercel.app" in origins
     assert "http://localhost:5500" in origins
+
+    monkeypatch.setattr(settings, "DEBUG", True)
+    monkeypatch.setattr(settings, "ENVIRONMENT", "production")
+    assert get_cors_origins() == ["https://fazal-rabbi-abbasi-website.vercel.app"]
 
 
 def test_health_checks_database(monkeypatch):

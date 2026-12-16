@@ -237,7 +237,6 @@ Copy `backend/.env.example` to `backend/.env` for local work and fill in the val
 | `ACCESS_TOKEN_EXPIRE_MINUTES` / `REFRESH_TOKEN_EXPIRE_DAYS` | Token lifetimes | optional, defaults in code |
 | `ENVIRONMENT` | `production` in production; `development` adds localhost CORS origins | `backend/.env`, Vercel backend |
 | `DEBUG` | Disables API docs when false (default) | optional |
-| `CORS_ORIGINS` | Optional comma-separated override; leave empty to allow only the canonical site | optional |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` | Contact notification and auto-reply email | `backend/.env`, Vercel backend |
 | `ADMIN_EMAIL` | Recipient of contact notifications | `backend/.env`, Vercel backend |
 | `GEMINI_API_KEY` | Gemini embeddings and chat answers | `backend/.env`, Vercel backend, local shell for `ingest.py` |

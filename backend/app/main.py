@@ -33,11 +33,8 @@ SECURITY_HEADERS = {
 
 def get_cors_origins() -> list[str]:
     """Production allows only the canonical site; localhost is development-only."""
-    origin_override = (settings.CORS_ORIGINS or "").strip()
-    if origin_override:
-        return [origin.strip().rstrip("/") for origin in origin_override.split(",") if origin.strip()]
     origins = [CANONICAL_FRONTEND_ORIGIN]
-    if settings.ENVIRONMENT.lower() in {"development", "dev", "local"} or settings.DEBUG:
+    if settings.ENVIRONMENT.lower() in {"development", "dev", "local"}:
         origins = origins + DEVELOPMENT_ORIGINS
     return origins
 
