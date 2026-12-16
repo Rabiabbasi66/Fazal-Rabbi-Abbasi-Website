@@ -9,7 +9,7 @@
   <a href="mailto:rabif1820@gmail.com"><img src="https://img.shields.io/badge/Email-rabif1820%40gmail.com-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Email"></a>
 </p>
 
-I am a Full Stack Web Developer and AI Engineer, and a final-year (8th semester) BS Software Engineering student at Sarhad University of Science & IT, Peshawar (2023 to 2027). I build production-level web apps plus Android and iOS apps, working across Python, React, FastAPI, REST APIs, MongoDB, PostgreSQL, Redis, Linux, Docker and CI/CD with GitHub Actions. I am open to internships and entry-level roles, on-site in Abbottabad or remote.
+I am a Full Stack Web Developer and AI Engineer, and a final-year (8th semester) BS Software Engineering student at Sarhad University of Science & IT, Peshawar (2023 to 2027). I build production-level web apps, working across Python, React, FastAPI, REST APIs, MongoDB, MySQL, Redis, Linux, Docker and CI/CD with GitHub Actions. I also know Flutter and React Native, though I have not shipped a mobile app yet. I am open to internships and entry-level roles, on-site in Abbottabad or remote.
 
 Based in Abbottabad, Pakistan. Languages: English, Urdu.
 
@@ -17,9 +17,9 @@ Based in Abbottabad, Pakistan. Languages: English, Urdu.
 
 ## About
 
-I build production-level web applications end to end, from responsive interfaces in HTML, CSS, JavaScript and React to APIs with FastAPI and data layers in MongoDB, PostgreSQL and Redis. I also build Android and iOS apps, and I package and ship with Docker, Nginx, GitHub Actions, Vercel, Netlify, Streamlit and Modal.
+I build production-level web applications end to end, from responsive interfaces in HTML, CSS, JavaScript and React to APIs with FastAPI and data layers in MongoDB, MySQL and Redis. I also know Flutter and React Native, and I package and ship with Docker, Nginx, GitHub Actions, Vercel, Netlify, Streamlit and Modal.
 
-On the AI side, I understand how LLMs work — tokens, next-token prediction, context windows and hallucination — and work with prompt engineering and RAG. I use AI tools to design, code, debug and review faster while I own the architecture and verify the result.
+On the AI side, I understand how LLMs work — tokens, next-token prediction, context windows and hallucination — and work with prompt engineering. I have not built a RAG-based chatbot yet and do not list RAG as a skill. I use AI tools to design, code, debug and review faster while I own the architecture and verify the result.
 
 ### Quick facts
 
@@ -116,28 +116,30 @@ A single-page portfolio written in plain HTML, CSS and JavaScript, with no front
 
 ## Technical skills
 
-The portfolio renders these from one `SKILLS` array in `main.js`, grouped into two views.
+The portfolio renders these from one `SKILLS` array in `main.js`, grouped by category.
 
-### Comfortable with (23)
+### Skills (30)
 
-- **Languages:** Python, HTML, CSS, JavaScript
-- **Frontend and 3D:** React, Three.js (basic)
-- **APIs and Data:** FastAPI, REST APIs, MongoDB, PostgreSQL, Redis
-- **DevOps and Deployment:** Linux, Docker, Git, GitHub, Postman, Nginx, CI/CD (GitHub Actions), Vercel, Netlify, Streamlit, Modal
-- **Computer Vision:** Ultralytics YOLOv8 (image classification)
+- **Languages & Frontend:** Python, HTML, CSS, JavaScript, React, Three.js (basic)
+- **Mobile:** Flutter, React Native
+- **Backend & APIs:** FastAPI, REST APIs, Redis, Postman
+- **Databases:** MongoDB, PostgreSQL
+- **AI & ML:** LLMs, Prompt engineering, Token prediction (how LLMs generate text), Ultralytics YOLOv8 (classification), Streamlit, Modal
+- **DevOps & Cloud:** Linux, Docker, Nginx, Git, GitHub, CI/CD, Jenkins, GitHub Actions
+- **Deployment:** Vercel, Netlify
 
-### AI knowledge (10)
+### AI knowledge
 
 - **How LLMs work:** Tokens, next-token prediction, context windows, hallucination
-- **Prompting and Retrieval:** Prompt engineering, RAG
-- **AI-assisted Development:** Design, coding, debugging, review
+- **Prompt engineering**
+- **AI-assisted development:** I use AI tools to speed up code implementation; the idea, logic and architecture are mine.
 
 I use AI tools to design, code, debug and review faster while I own the architecture and verify the result.
 
 ### Builds
 
 - Production-level web apps
-- Android and iOS apps
+- Mobile: know Flutter and React Native, no shipped app yet
 
 ---
 

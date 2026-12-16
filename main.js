@@ -20,6 +20,13 @@ const SKILLS = [
     ],
   },
   {
+    title: 'Mobile',
+    items: [
+      { name: 'Flutter', icon: 'flutter' },
+      { name: 'React Native', icon: 'reactnative' },
+    ],
+  },
+  {
     title: 'Backend & APIs',
     items: [
       { name: 'FastAPI', icon: 'fastapi' },
@@ -32,7 +39,7 @@ const SKILLS = [
     title: 'Databases',
     items: [
       { name: 'MongoDB', icon: 'mongodb' },
-      { name: 'MySQL', icon: 'mysql' },
+      { name: 'PostgreSQL', icon: 'postgresql' },
     ],
   },
   {
@@ -40,7 +47,6 @@ const SKILLS = [
     items: [
       { name: 'LLMs', icon: 'llm' },
       { name: 'Prompt engineering', icon: 'prompt' },
-      { name: 'RAG', icon: 'rag' },
       { name: 'Token prediction (how LLMs generate text)', icon: 'token' },
       { name: 'Ultralytics YOLOv8 (classification)', icon: 'vision' },
       { name: 'Streamlit', icon: 'streamlit' },
@@ -114,13 +120,6 @@ const SKILLS = [
         <ul class="chips">${chips}</ul>
       </div>`;
     }).join('');
-
-    const marqueeTrack = document.querySelector('[data-marquee-track]');
-    if (marqueeTrack) {
-      const items = SKILLS.flatMap((group) => group.items);
-      const groupHtml = items.map((skill) => `<span class="marquee__item">${chipIcon(skill.icon)}<span>${skill.name}</span></span>`).join('');
-      marqueeTrack.innerHTML = `<div class="marquee__group">${groupHtml}</div><div class="marquee__group marquee__group--dup">${groupHtml}</div>`;
-    }
 
     const chips = Array.from(skillsRoot.querySelectorAll('.skill-chip'));
     if (!('IntersectionObserver' in window) || reduceMotion) {
@@ -218,13 +217,12 @@ const SKILLS = [
     const ROLES = [
       'Full Stack Web Developer',
       'AI Engineer',
-      'Python Developer',
-      'Android & iOS App Developer',
-      'Linux & Docker Enthusiast',
+      'FastAPI + React Builder',
+      'AI-Powered Apps',
     ];
     const TYPE_MS = 55;
     const ERASE_MS = 30;
-    const HOLD_MS = 1200;
+    const HOLD_MS = 1000;
     let roleIndex = 0;
     let charIndex = 0;
     let erasing = false;

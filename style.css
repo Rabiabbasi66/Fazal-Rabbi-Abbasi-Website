@@ -514,7 +514,7 @@ h1, h2, h3, p, figure { margin: 0; }
 }
 .typer__role-text { color: var(--accent-ink); }
 
-/* Greeting and name words slide in once on load: 6 words x 36ms + 340ms = 520ms. */
+/* Greeting and name words slide in once on load: 4 words x 36ms + 340ms = 484ms. */
 .typer__word {
   display: inline-block;
   opacity: 0;
@@ -559,6 +559,25 @@ h1, h2, h3, p, figure { margin: 0; }
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 28px;
+}
+.hero__highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.hero__highlights li {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted-ink);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  line-height: 1.4;
+  white-space: nowrap;
 }
 .hero__text .socials { margin-top: 24px; }
 
@@ -937,49 +956,6 @@ h1, h2, h3, p, figure { margin: 0; }
 .gh__error a { color: var(--accent-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 
 /* ---------- Skills ---------- */
-/* Slow marquee strip rendered from the SKILLS list; pauses on hover. */
-.marquee {
-  position: relative;
-  height: 44px;
-  margin: 0 0 24px;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-}
-.marquee__track {
-  display: flex;
-  align-items: center;
-  width: max-content;
-  height: 100%;
-  animation: marquee-scroll 48s linear infinite;
-  will-change: transform;
-}
-.marquee:hover .marquee__track { animation-play-state: paused; }
-.marquee__group {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding-right: 9px;
-  flex: none;
-}
-.marquee__item {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 13px 6px 10px;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  color: var(--text);
-  font-size: 0.9rem;
-  font-weight: 500;
-  line-height: 1.4;
-  white-space: nowrap;
-}
-@keyframes marquee-scroll {
-  to { transform: translate3d(-50%, 0, 0); }
-}
-
 .skills {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1254,7 +1230,7 @@ h1, h2, h3, p, figure { margin: 0; }
 
 /* ==========================================================================
    Reduced motion: switch off every animation, transition and hover lift.
-   Content stays visible and static, marquee wraps, cursor/progress are gone.
+   Content stays visible and static, cursor/progress are gone.
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -1284,27 +1260,6 @@ h1, h2, h3, p, figure { margin: 0; }
 
   .scroll-progress,
   .cursor-dot { display: none !important; }
-
-  .marquee {
-    height: auto;
-    overflow: visible;
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-  .marquee__track {
-    width: auto;
-    height: auto;
-    flex-wrap: wrap;
-    justify-content: center;
-    transform: none !important;
-  }
-  .marquee__group {
-    flex: 0 1 auto;
-    flex-wrap: wrap;
-    justify-content: center;
-    padding-right: 0;
-  }
-  .marquee__group--dup { display: none; }
 
   .tilt,
   .tilt.is-tilting,
