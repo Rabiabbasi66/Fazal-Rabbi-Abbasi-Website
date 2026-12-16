@@ -37,6 +37,10 @@ _STOPWORDS = {
 class EmbeddingError(RuntimeError):
     """Raised when an embedding cannot be produced."""
 
+    def __init__(self, message: str, status_code: int | None = None):
+        super().__init__(message)
+        self.status_code = status_code
+
 
 def normalize(vector: np.ndarray) -> np.ndarray:
     norm = float(np.linalg.norm(vector))
@@ -126,7 +130,8 @@ async def gemini_embed(
     headers = {"x-goog-api-key": api_key, "Content-Type": "application/json"}
 
     async def _request(http: httpx.AsyncClient) -> httpx.Response:
-        return await http.post(url, headers=headers, json=payload, timeout=timeout)
+        timeout_config = httpx.Timeout(timeout, connect=5.0)
+        return await http.post(url, headers=headers, json=payload, timeout=timeout_config)
 
     try:
         if client is not None:
@@ -134,11 +139,16 @@ async def gemini_embed(
         else:
             async with httpx.AsyncClient() as http:
                 response = await _request(http)
+    except httpx.TimeoutException as exc:
+        raise EmbeddingError("Embedding request timed out") from exc
     except httpx.HTTPError as exc:
         raise EmbeddingError("Embedding request failed") from exc
 
     if response.status_code != 200:
-        raise EmbeddingError(f"Embedding API returned {response.status_code}")
+        raise EmbeddingError(
+            f"Embedding API returned {response.status_code}",
+            status_code=response.status_code,
+        )
 
     try:
         values = response.json()["embedding"]["values"]

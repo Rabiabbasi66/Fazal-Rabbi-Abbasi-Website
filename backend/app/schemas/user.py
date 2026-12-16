@@ -20,8 +20,7 @@ class UserLogin(BaseModel):
 class UserResponse(UserBase):
     id: str
     is_active: bool = True
-    # CHANGE: Set this to True to bypass administrative privilege errors
-    is_admin: bool = True 
+    is_admin: bool = False
     created_at: datetime
     updated_at: datetime
     

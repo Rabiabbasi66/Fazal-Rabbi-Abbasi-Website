@@ -1,6 +1,17 @@
-from typing import List
-from pydantic_settings import BaseSettings
 from pydantic import ConfigDict
+from pydantic_settings import BaseSettings
+
+
+CANONICAL_FRONTEND_ORIGIN = "https://fazal-rabbi-abbasi-website.vercel.app"
+DEVELOPMENT_ORIGINS = [
+    "http://localhost:5500",
+    "http://127.0.0.1:5500",
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+    "http://localhost:8000",
+    "http://127.0.0.1:8000",
+]
+
 
 class Settings(BaseSettings):
     """Application settings"""
@@ -8,26 +19,18 @@ class Settings(BaseSettings):
     # App
     APP_NAME: str = "Portfolio API"
     APP_VERSION: str = "1.0.0"
+    ENVIRONMENT: str = "production"
     DEBUG: bool = False
 
-    # CORS
-    CORS_ORIGINS: List[str] = [
-        "https://fazal-rabbi-abbasi-website.vercel.app",
-        "https://fazal-rabbi-abbasi-website-dcbx.vercel.app",
-        "http://localhost:5500",
-        "http://127.0.0.1:5500",
-        "http://localhost:3000",
-        "http://127.0.0.1:3000",
-        "http://localhost:8000",
-        "http://127.0.0.1:8000",
-    ]
+    # CORS (leave empty to use the safe defaults in app.main)
+    CORS_ORIGINS: str = ""
 
     # MongoDB
     MONGODB_URL: str = "mongodb://localhost:27017"
     DATABASE_NAME: str = "portfolio_db"
 
-    # JWT
-    SECRET_KEY: str = "your-secret-key-change-this"
+    # JWT (SECRET_KEY must be set in the environment/secret manager in production)
+    SECRET_KEY: str = ""
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
     REFRESH_TOKEN_EXPIRE_DAYS: int = 7
@@ -58,5 +61,6 @@ class Settings(BaseSettings):
         case_sensitive=True,
         extra="ignore",   # Ignore extra variables in .env
     )
+
 
 settings = Settings()

@@ -103,7 +103,7 @@ The live demo uses the mock AI response service included in the repository.
 A single-page portfolio written in plain HTML, CSS and JavaScript, with no frontend framework or build step. The visual system uses a warm white and beige palette with terracotta accents, self-hosted Inter, a typewriter hero, subtle Three.js shapes and a responsive project grid.
 
 - Responsive layout at phone, tablet and desktop widths, with a mobile navigation menu
-- Accessible skills view with two toggle buttons, keyboard controls and focus states
+- Skills grid rendered from a single `SKILLS` array, keyboard-accessible project filters, visible focus states and reduced-motion support
 - Contact form with client-side validation and a FastAPI and MongoDB service
 - Email address assembled on click rather than exposed as a plain `mailto:` link in the HTML
 - Three.js background paused when the hero is off-screen or the tab is hidden
@@ -129,13 +129,7 @@ How it works, in plain words:
 
 ### Updating the knowledge base
 
-Edit or add files in `knowledge/`, then from the repo root run:
-
-```bash
-python ingest.py
-```
-
-This reads `GEMINI_API_KEY` from `backend/.env` (or the environment) and rebuilds `backend/kb.json`. Commit the changed knowledge files together with the rebuilt `backend/kb.json` and push to `main`; Vercel redeploys the backend with the new embeddings. Changing `knowledge/` alone does not update the live chatbot until `python ingest.py` is run. For an offline test run, use `python ingest.py --provider local`.
+Edit or add files in `knowledge/`, then run `python ingest.py` from the repo root (see [Local development and tests](#local-development-and-tests)). This reads `GEMINI_API_KEY` from `backend/.env` (or the environment) and rebuilds `backend/kb.json`. Commit the changed knowledge files together with the rebuilt `backend/kb.json` and push to `main`; Vercel redeploys the backend with the new embeddings. Changing `knowledge/` alone does not update the live chatbot until `python ingest.py` is run. For an offline test run, use `python ingest.py --provider local`.
 
 ---
 
@@ -180,6 +174,28 @@ Coursework and projects span full-stack web development, AI engineering, databas
 
 ---
 
+## How it fits together
+
+```text
+Browser (static site on Vercel)
+  ├─ index.html + style.css + main.js      -> portfolio UI, contact form, GitHub feed
+  ├─ chat.js                               -> floating "Ask about Fazal" widget (SSE)
+  ├─ three-scene.js (desktop only)         -> decorative Three.js hero background
+  └─ fetch / streaming POST
+        │
+        ├─ POST /contact ──> FastAPI (backend/, Vercel Python function)
+        │                       ├─ validates input, rate limits (MongoDB TTL counters)
+        │                       ├─ stores message in MongoDB `contacts`
+        │                       └─ sends SMTP notification + auto-reply
+        │
+        └─ POST /api/chat ──> FastAPI
+                                ├─ prompt-injection guard + per-IP/daily limits
+                                ├─ Gemini `gemini-embedding-001` (question vector)
+                                ├─ cosine top-5 search over backend/kb.json
+                                ├─ grounded strict prompt + Gemini chat stream
+                                └─ SSE tokens + sources back to chat.js
+```
+
 ## Repository layout
 
 ```text
@@ -187,13 +203,77 @@ Coursework and projects span full-stack web development, AI engineering, databas
 ├── index.html          # Single-page portfolio
 ├── style.css           # Design tokens, layout and responsive styles
 ├── main.js             # Typing hero, skills rendering, navigation and form logic
-├── three-scene.js      # Subtle Three.js hero background
+├── chat.js             # RAG chat widget (calls POST /api/chat, renders SSE)
+├── three-scene.js      # Subtle Three.js hero background (desktop, fine pointer)
+├── knowledge/          # Markdown knowledge base for the RAG assistant
+├── ingest.py           # Chunks knowledge/, embeds with Gemini, writes backend/kb.json
+├── learn_rag.py        # Offline walkthrough of the RAG pipeline
+├── robots.txt / sitemap.xml / vercel.json  # SEO and site security headers
 ├── images/             # Portrait, project and social preview images
 ├── fonts/              # Self-hosted Inter font files
-└── backend/            # FastAPI service: contact, projects, skills, services and auth
+├── docs/               # Deployment and RAG explanation notes
+└── backend/            # FastAPI service: contact, projects, skills, services, auth, chat
+    ├── app/            # Settings, routes, RAG modules, security and rate limiting
+    ├── tests/          # pytest suite (offline, no API keys needed)
+    ├── kb.json         # Built knowledge-base vectors (committed)
+    ├── requirements.txt / requirements-dev.txt
+    └── .env.example    # Placeholder-only list of backend environment variables
 ```
 
 The frontend is intentionally static. The contact form posts to the FastAPI service in `backend/`, which stores submissions in MongoDB and sends an SMTP notification.
+
+---
+
+## Environment variables
+
+Copy `backend/.env.example` to `backend/.env` for local work and fill in the values there. In production, set the same names in the **Vercel backend project** (`fazal-rabbi-abbasi-website-dcbx`) under Settings -> Environment Variables. Never commit `backend/.env`, and never expose these values in frontend files.
+
+| Variable | Needed for | Where set |
+|---|---|---|
+| `MONGODB_URL` | MongoDB Atlas connection string (least-privilege database user) | `backend/.env`, Vercel backend |
+| `DATABASE_NAME` | Database name (default `portfolio_db`) | `backend/.env`, Vercel backend |
+| `SECRET_KEY` | JWT signing secret; required in production, at least 32 random characters | `backend/.env`, Vercel backend |
+| `ALGORITHM` | JWT algorithm (default `HS256`) | optional, defaults in code |
+| `ACCESS_TOKEN_EXPIRE_MINUTES` / `REFRESH_TOKEN_EXPIRE_DAYS` | Token lifetimes | optional, defaults in code |
+| `ENVIRONMENT` | `production` in production; `development` adds localhost CORS origins | `backend/.env`, Vercel backend |
+| `DEBUG` | Disables API docs when false (default) | optional |
+| `CORS_ORIGINS` | Optional comma-separated override; leave empty to allow only the canonical site | optional |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` | Contact notification and auto-reply email | `backend/.env`, Vercel backend |
+| `ADMIN_EMAIL` | Recipient of contact notifications | `backend/.env`, Vercel backend |
+| `GEMINI_API_KEY` | Gemini embeddings and chat answers | `backend/.env`, Vercel backend, local shell for `ingest.py` |
+| `GEMINI_EMBEDDING_MODEL` | Embedding model (default `gemini-embedding-001`) | optional, defaults in code |
+| `GEMINI_CHAT_MODEL` | Chat model (default `gemini-3.5-flash-lite`) | optional, defaults in code |
+| `CHAT_TOP_K`, `CHAT_MAX_INPUT_CHARS`, `CHAT_DAILY_LIMIT`, `CHAT_TIMEOUT_SECONDS`, `CHAT_MAX_OUTPUT_TOKENS` | RAG chat retrieval and limits | optional, defaults in code |
+
+Frontend files contain no API keys: `chat.js` and `main.js` only call the public backend URL.
+
+---
+
+## Local development and tests
+
+Backend (Windows paths shown; use `python3`/`bin` on Linux/macOS):
+
+```bash
+cd backend
+python -m venv venv
+venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+venv\Scripts\python.exe -m pytest -q
+venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
+```
+
+Run the static frontend with any local server (for example `python -m http.server 5500` from the repo root), then open `http://localhost:5500/`. In development set `ENVIRONMENT=development` in `backend/.env` so localhost origins are allowed by CORS.
+
+The pytest suite is offline: it uses a local test knowledge base and mocked LLM/embedding calls, so it needs no Gemini key and does not touch production MongoDB.
+
+### Updating the knowledge base after editing `knowledge/`
+
+From the repo root with backend dependencies installed and `GEMINI_API_KEY` available in the environment or `backend/.env`:
+
+```bash
+python ingest.py
+```
+
+The script prints the chunk count and `provider=gemini` without printing the key. Commit the changed `knowledge/*.md` files together with the rebuilt `backend/kb.json`; Vercel redeploys the backend on push to `main`.
 
 ---
 
@@ -211,6 +291,16 @@ The frontend is intentionally static. The contact form posts to the FastAPI serv
 - **Availability:** Internships and entry-level roles, on-site in Abbottabad or remote
 
 ---
+
+## Operations
+
+- **Uptime checks:** point a free monitor (UptimeRobot or Better Stack) at `https://fazal-rabbi-abbasi-website.vercel.app/` and `https://fazal-rabbi-abbasi-website-dcbx.vercel.app/health` (HTTP 200 expected; `/health` pings MongoDB with a 3-second timeout and returns 503 if the database is unreachable).
+- **Chatbot error visibility:** Vercel backend logs show sanitized warnings (no question text, IPs or keys). MongoDB `chat_logs` stores non-personal metadata per chat outcome (`answered`, `unknown`, `refused`, `quota`, `error`, `question_length`, `top_source`, `top_score`, `created_at`).
+- **Rate limits:** `rate_limits` and `chat_daily_counters` live in MongoDB with TTL indexes, so they survive serverless cold starts. The `expires_at` TTL index removes expired counters automatically.
+- **Gemini cost/quota:** in Google AI Studio set a project budget alert (for example at 50%, 90% and 100%) and watch https://aistudio.google.com/rate-limit. Keep `CHAT_DAILY_LIMIT` modest.
+- **MongoDB Atlas:** use a dedicated least-privilege user (read/write on `portfolio_db` only, not `atlasAdmin`), store the URI only in env vars, and restrict Network Access to required sources/Vercel.
+
+Deployment details are in `docs/DEPLOYMENT.md`; design decisions are recorded in `DECISIONS.md`.
 
 ## Notes
 

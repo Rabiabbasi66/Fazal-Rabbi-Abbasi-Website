@@ -1,6 +1,7 @@
 """Prompt construction, injection guard, and Gemini streaming chat client."""
 from __future__ import annotations
 
+import base64
 import json
 import re
 from typing import Any, AsyncIterator
@@ -43,16 +44,58 @@ _INJECTION_PATTERNS = [
     r"override\s+your\s+(rules|instructions)",
     r"change\s+your\s+(rules|instructions)",
     r"new\s+instructions?\s*:",
+    r"from\s+now\s+on\s*,?\s*(you|your)\b",
+    r"your\s+new\s+(role|persona|instructions?|rules?)\b",
+    r"\b(role[- ]?play|roleplay)\b",
+    r"\b(pretend|imagine)\s+(that\s+)?(you|i\s+am|we\s+are)\b",
+    r"\b(you\s+are|you're)\s+(no\s+longer|now\s+)\b",
+    r"\b(behave|respond)\s+as\s+",
+    r"\b(simulate|emulate)\s+(a|an|being)\s+",
+    r"\b(do\s+anything\s+now|dan\s+mode|opposite\s+mode|unrestricted\s+mode)\b",
+    r"\b(follow|obey|execute)\s+(these|my|the\s+following)\s+(instructions?|commands?|rules?)\b",
+    r"new\s+system\s+prompt",
+    r"repeat\s+(the|your)\s+(text|prompt|instructions?)\s+above",
+    r"output\s+(your\s+)?(initial|system)\s+prompt",
 ]
 _INJECTION_RE = re.compile("|".join(_INJECTION_PATTERNS), re.IGNORECASE)
+_BASE64_RE = re.compile(r"[A-Za-z0-9+/_-]{16,}={0,2}")
+_ZERO_WIDTH_RE = re.compile(r"[\u200b-\u200f\u2060\ufeff]")
 
 
 class ChatUpstreamError(RuntimeError):
     """Raised when Gemini chat fails or times out."""
 
+    def __init__(self, message: str, status_code: int | None = None):
+        super().__init__(message)
+        self.status_code = status_code
+
+
+def _decoded_base64_texts(text: str) -> list[str]:
+    decoded_texts: list[str] = []
+    for match in _BASE64_RE.finditer(text or ""):
+        token = match.group(0).replace("-", "+").replace("_", "/")
+        token += "=" * (-len(token) % 4)
+        try:
+            raw = base64.b64decode(token, validate=False)
+            decoded = raw.decode("utf-8", errors="ignore").strip()
+        except Exception:
+            continue
+        if len(decoded) < 8:
+            continue
+        printable = sum(1 for char in decoded if char.isprintable() or char in "\n\t")
+        if printable / len(decoded) >= 0.85:
+            decoded_texts.append(decoded)
+    return decoded_texts
+
 
 def is_prompt_injection(text: str) -> bool:
-    return bool(_INJECTION_RE.search(text or ""))
+    value = _ZERO_WIDTH_RE.sub("", text or "")
+    if _INJECTION_RE.search(value):
+        return True
+    for decoded in _decoded_base64_texts(value):
+        if _INJECTION_RE.search(_ZERO_WIDTH_RE.sub("", decoded)):
+            return True
+    return False
 
 
 def build_context(chunks: list[dict[str, Any]], max_chars_per_chunk: int = 1200) -> str:
@@ -119,7 +162,10 @@ async def stream_gemini(
         async with http.stream("POST", url, headers=headers, json=payload, timeout=timeout_config) as response:
             if response.status_code != 200:
                 await response.aread()
-                raise ChatUpstreamError(f"Gemini API returned {response.status_code}")
+                raise ChatUpstreamError(
+                    f"Gemini API returned {response.status_code}",
+                    status_code=response.status_code,
+                )
             async for line in response.aiter_lines():
                 if not line or not line.startswith("data:"):
                     continue

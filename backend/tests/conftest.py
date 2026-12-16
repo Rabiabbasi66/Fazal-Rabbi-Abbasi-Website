@@ -1,6 +1,7 @@
 import os
 
 os.environ["GEMINI_API_KEY"] = ""
+os.environ["ENVIRONMENT"] = "test"
 os.environ.setdefault("CHAT_DAILY_LIMIT", "200")
 
 import pytest
@@ -9,7 +10,7 @@ from app.config import settings
 from app.rag.embeddings import build_local_vocab, local_embed
 from app.routes import chat as chat_module
 from app.routes.chat import reset_daily_counter
-from app.utils.rate_limit import limiter
+from app.utils.rate_limit import reset_rate_limit_state
 
 _TEST_CHUNKS = [
     {
@@ -55,12 +56,12 @@ async def _fake_embed_for_kb(text, kb, *, task_type="RETRIEVAL_QUERY", api_key="
 
 @pytest.fixture(autouse=True)
 def reset_chat_state(monkeypatch):
-    limiter.reset()
+    reset_rate_limit_state()
     reset_daily_counter()
     monkeypatch.setattr(settings, "GEMINI_API_KEY", "")
     monkeypatch.setattr(settings, "CHAT_DAILY_LIMIT", 200)
     monkeypatch.setattr(chat_module, "load_kb", lambda: _TEST_KB)
     monkeypatch.setattr(chat_module, "embed_for_kb", _fake_embed_for_kb)
     yield
-    limiter.reset()
+    reset_rate_limit_state()
     reset_daily_counter()

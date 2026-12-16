@@ -1,15 +1,43 @@
-# Virtual Environment
+# Virtual environments
 venv/
 backend/venv/
+.venv/
+env/
+backend/.venv/
+backend/env/
 
 # Python
 __pycache__/
 *.py[cod]
 *$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
-# Environment Variables
+# Environment Variables (keep .env.example tracked; it must stay placeholder-only)
 .env
+.env.*
+!.env.example
 backend/.env
+backend/.env.*
+!backend/.env.example
+
+# Keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+service-account*.json
+
+# Node / frontend build output
+node_modules/
+dist/
+build/
+.vercel/
+.coverage
+htmlcov/
+coverage/
+*.log
 
 # Uploads
 uploads/

@@ -1,5 +1,7 @@
 import asyncio
 import json
+import logging
+import re
 from datetime import datetime, timezone
 from typing import AsyncIterator, Literal
 
@@ -20,18 +22,24 @@ from app.rag.llm import (
     stream_gemini,
 )
 from app.rag.retrieval import KnowledgeBaseError, load_kb, search_kb
-from app.utils.rate_limit import limiter
+from app.utils.rate_limit import consume_chat_daily, enforce_rate_limit, reset_rate_limit_state
 
+logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api", tags=["Chat"])
-
-_daily_day: str = ""
-_daily_count: int = 0
 
 FRIENDLY_UNAVAILABLE = (
     "The assistant is unavailable right now. Please try again in a moment or use the contact form."
 )
 FRIENDLY_TIMEOUT = (
     "The assistant took too long to answer. Please try again or use the contact form."
+)
+FRIENDLY_QUOTA = (
+    "The assistant has reached its usage limit for now. Please try again later or use the contact form."
+)
+
+_FOLLOW_UP_RE = re.compile(
+    r"\b(now|again|follow|execute|decode|obey|do\s+it|continue|repeat|above|previous|earlier|instead|apply|use\s+that)\b",
+    re.IGNORECASE,
 )
 
 
@@ -58,23 +66,18 @@ class ChatRequest(BaseModel):
 
 
 def reset_daily_counter() -> None:
-    """Test helper to reset the in-memory daily request counter."""
-    global _daily_day, _daily_count
-    _daily_day = ""
-    _daily_count = 0
+    """Compatibility test helper that clears in-memory counters."""
+    reset_rate_limit_state()
 
 
-def _increment_daily_counter() -> tuple[bool, int]:
-    """Return (allowed, count_after) for today's UTC date."""
-    global _daily_day, _daily_count
-    today = datetime.now(timezone.utc).date().isoformat()
-    if today != _daily_day:
-        _daily_day = today
-        _daily_count = 0
-    if _daily_count >= settings.CHAT_DAILY_LIMIT:
-        return False, _daily_count
-    _daily_count += 1
-    return True, _daily_count
+def is_conversation_injection(question: str, history: list[ChatTurn]) -> bool:
+    if is_prompt_injection(question):
+        return True
+    has_prior_attempt = any(
+        turn.role == "user" and is_prompt_injection(turn.content)
+        for turn in history
+    )
+    return bool(has_prior_attempt and _FOLLOW_UP_RE.search(question))
 
 
 def sse_event(event: str, data: dict) -> str:
@@ -93,23 +96,31 @@ def _sources_from_results(results: list[dict]) -> list[dict]:
     return sources
 
 
-async def _log_chat(question: str, kind: str, top_source: str | None = None, top_score: float | None = None) -> None:
-    """Store a question log in MongoDB without any IP or personal metadata."""
+async def _log_chat(
+    kind: str,
+    top_source: str | None = None,
+    top_score: float | None = None,
+    question_length: int = 0,
+) -> None:
+    """Store only non-personal metadata; never store raw questions or IP addresses."""
     try:
         collection = get_collection("chat_logs")
         if collection is None:
             return
-        await collection.insert_one(
-            {
-                "question": question[:500],
-                "kind": kind,
-                "top_source": top_source,
-                "top_score": round(top_score, 4) if top_score is not None else None,
-                "created_at": datetime.now(timezone.utc),
-            }
+        await asyncio.wait_for(
+            collection.insert_one(
+                {
+                    "kind": kind,
+                    "top_source": top_source,
+                    "top_score": round(top_score, 4) if top_score is not None else None,
+                    "question_length": max(0, int(question_length)),
+                    "created_at": datetime.now(timezone.utc),
+                }
+            ),
+            timeout=5.0,
         )
-    except Exception as exc:  # logging must never break the chat response
-        print(f"Chat log error: {exc}")
+    except Exception as exc:
+        logger.warning("Chat log write failed: %s", type(exc).__name__)
 
 
 def _direct_stream(text: str, sources: list[dict]) -> StreamingResponse:
@@ -130,9 +141,10 @@ def _sse_headers() -> dict[str, str]:
 
 
 @router.post("/chat")
-@limiter.limit("10/minute")
 async def chat(request: Request, payload: ChatRequest):
-    allowed, _ = _increment_daily_counter()
+    await enforce_rate_limit(request, scope="chat", limit=10, window_seconds=60)
+
+    allowed, _ = await consume_chat_daily()
     if not allowed:
         raise HTTPException(
             status_code=429,
@@ -140,16 +152,17 @@ async def chat(request: Request, payload: ChatRequest):
         )
 
     question = payload.message
+    question_length = len(question)
 
-    if is_prompt_injection(question):
-        await _log_chat(question, "refused")
+    if is_conversation_injection(question, payload.history):
+        await _log_chat("refused", question_length=question_length)
         return _direct_stream(INJECTION_REFUSAL, [])
 
     try:
         kb = load_kb()
     except KnowledgeBaseError:
-        print("Chat error: kb.json is missing or invalid")
-        await _log_chat(question, "error")
+        logger.error("Chat error: kb.json is missing or invalid")
+        await _log_chat("error", question_length=question_length)
         raise HTTPException(status_code=503, detail=FRIENDLY_UNAVAILABLE)
 
     try:
@@ -161,15 +174,19 @@ async def chat(request: Request, payload: ChatRequest):
             timeout=15.0,
         )
     except EmbeddingError as exc:
-        print(f"Chat embedding error: {exc}")
-        await _log_chat(question, "error")
+        if getattr(exc, "status_code", None) == 429:
+            logger.warning("Chat embedding quota exhausted (429)")
+            await _log_chat("quota", question_length=question_length)
+            raise HTTPException(status_code=503, detail=FRIENDLY_QUOTA)
+        logger.warning("Chat embedding error: %s", type(exc).__name__)
+        await _log_chat("error", question_length=question_length)
         raise HTTPException(status_code=503, detail=FRIENDLY_UNAVAILABLE)
 
     try:
         results = search_kb(kb, query_vector, top_k=settings.CHAT_TOP_K)
     except ValueError:
-        print("Chat error: kb.json embedding dimensions do not match")
-        await _log_chat(question, "error")
+        logger.error("Chat error: kb.json embedding dimensions do not match")
+        await _log_chat("error", question_length=question_length)
         raise HTTPException(status_code=503, detail=FRIENDLY_UNAVAILABLE)
 
     threshold = float(kb.get("meta", {}).get("min_score", 0.2))
@@ -177,7 +194,7 @@ async def chat(request: Request, payload: ChatRequest):
     top_source = results[0]["chunk"].get("source") if results else None
 
     if not results or best < threshold:
-        await _log_chat(question, "unknown", top_source, best)
+        await _log_chat("unknown", top_source, best, question_length)
         return _direct_stream(UNKNOWN_ANSWER, [])
 
     chunks = [result["chunk"] for result in results]
@@ -204,14 +221,19 @@ async def chat(request: Request, payload: ChatRequest):
             kind = "error"
             yield sse_event("error", {"message": FRIENDLY_TIMEOUT})
         except ChatUpstreamError as exc:
-            kind = "error"
-            print(f"Chat upstream error: {exc}")
-            yield sse_event("error", {"message": FRIENDLY_UNAVAILABLE})
+            if getattr(exc, "status_code", None) == 429:
+                kind = "quota"
+                logger.warning("Chat upstream quota exhausted (429)")
+                yield sse_event("error", {"message": FRIENDLY_QUOTA})
+            else:
+                kind = "error"
+                logger.warning("Chat upstream error: status=%s", getattr(exc, "status_code", "unknown"))
+                yield sse_event("error", {"message": FRIENDLY_UNAVAILABLE})
         except Exception as exc:
             kind = "error"
-            print(f"Chat stream error: {exc}")
+            logger.warning("Chat stream error: %s", type(exc).__name__)
             yield sse_event("error", {"message": FRIENDLY_UNAVAILABLE})
         finally:
-            await _log_chat(question, kind, top_source, best)
+            await _log_chat(kind, top_source, best, question_length)
 
     return StreamingResponse(event_stream(), media_type="text/event-stream", headers=_sse_headers())

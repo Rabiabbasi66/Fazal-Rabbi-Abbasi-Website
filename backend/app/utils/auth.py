@@ -38,14 +38,16 @@ async def get_current_user(
         )
 
     users_collection = get_collection("users")
+    if users_collection is None:
+        raise HTTPException(status_code=503, detail="Authentication is temporarily unavailable.")
 
     try:
-        # Validate that the string is a proper ObjectId format
         obj_id = ObjectId(user_id)
         user = await users_collection.find_one({"_id": obj_id})
-    except (errors.InvalidId, Exception):
-        # If the ID is malformed or DB connection fails
+    except errors.InvalidId:
         user = None
+    except Exception:
+        raise HTTPException(status_code=503, detail="Authentication is temporarily unavailable.")
 
     if not user:
         raise HTTPException(

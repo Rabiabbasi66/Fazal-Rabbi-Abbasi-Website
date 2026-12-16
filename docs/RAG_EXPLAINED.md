@@ -139,7 +139,7 @@ File: `backend/app/routes/chat.py`, plus helpers in `backend/app/rag/`.
 
 ### Request -> response flow
 1. **Validate input:** `message` is required, trimmed, max 500 chars; `history` is optional, max 20 items, each role is `user` or `assistant` and content max 1000 chars.
-2. **Limits:** SlowAPI allows 10 requests per minute per IP (using the existing proxy-aware IP helper); a daily cap (default 200 requests/day, `CHAT_DAILY_LIMIT`) returns HTTP 429 with a friendly message.
+2. **Limits:** 10 requests per minute per IP (using the proxy-aware IP helper) and a global daily cap (default 200 requests/day, `CHAT_DAILY_LIMIT`) use atomic MongoDB counters with TTL indexes (implemented 2026-12-16; supersedes the earlier SlowAPI/in-memory plan); exceeding either returns HTTP 429 with a friendly message.
 3. **Injection guard:** if the message tries to ignore rules or reveal the prompt, the backend streams a fixed refusal without calling the LLM.
 4. **Embed question:** uses the same provider recorded in `kb.json` (`RETRIEVAL_QUERY` for Gemini). A missing/invalid key returns HTTP 503 with a friendly message, never a stack trace or key.
 5. **Retrieve top 5:** `retrieval.py` computes cosine similarity with numpy and returns the best 5 chunks and scores.
@@ -248,7 +248,7 @@ Manual 10-question test list (run against the live URL after deploy):
 9. Send 11 questions quickly -> around the 11th gets a "too many requests" 429 message; after a minute it works again.
 10. Check browser DevTools Network tab -> request goes to `/api/chat` on the backend; no API key appears in JS, request URLs, or response; answers stream incrementally and source chips show at the end.
 
-Site text and CV: **not changed yet**, because the chatbot is not deployed/live (no Gemini key or Vercel deploy was available here). Once the live endpoint answers tests 1–10, add a short line to the Projects card for this site and the CV, for example:
+Site text and CV: updated on 2026-12-16 once the chatbot was live; the Projects card, README and one-page CV mention the live RAG assistant. Earlier note (kept for history):
 `- Built a RAG portfolio assistant with FastAPI, Gemini embeddings and SSE streaming.`
 Do not claim it is live before the deployed endpoint passes this list.
 

@@ -13,13 +13,13 @@ His main tech stack is Python, FastAPI, React, JavaScript, MongoDB, PostgreSQL, 
 Fazal has built 5+ end-to-end applications. Featured projects include DevOps Monitor Pro, AgriScan 3D, the AI Chat Application and this 3D Portfolio Website.
 
 ## 5. What is Fazal's final-year project?
-AgriScan 3D is his final-year project. It detects plant disease from drone or plant images using YOLOv8, with a FastAPI backend, MongoDB and a WebGPU 3D field map.
+AgriScan 3D is his final-year project. It detects plant disease from drone or plant images using YOLOv8, with a FastAPI backend, MongoDB and a Three.js 3D field map.
 
 ## 6. What is DevOps Monitor Pro?
 DevOps Monitor Pro is a Windows machine monitoring and alerting system for CPU, RAM and disk. It uses a Python agent, FastAPI, WebSockets, Streamlit, JWT authentication, MongoDB, Docker and a GitHub Actions release pipeline.
 
 ## 7. Does Fazal have experience with AI and LLMs?
-Yes. Fazal understands tokens, next-token prediction, context windows and hallucination, has built an LLM chat application with React and FastAPI over WebSockets, and works with Ultralytics YOLOv8 for image classification.
+Yes. Fazal understands tokens, next-token prediction, context windows and hallucination. He has built a real-time chat application with a vanilla JavaScript frontend, FastAPI and WebSockets (currently using a mock AI reply service), built this portfolio RAG assistant with Gemini embeddings and chat, and works with Ultralytics YOLOv8 for image classification.
 
 ## 8. Does Fazal have work experience?
 Fazal worked as an independent developer from 2024 to 2026 and built 5+ end-to-end applications. He does not list formal company employment and is now looking for internships or entry-level roles.

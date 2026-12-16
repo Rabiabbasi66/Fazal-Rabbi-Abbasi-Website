@@ -6,17 +6,17 @@ DevOps Monitor Pro is a monitoring and alerting system for Windows machines. It 
 - GitHub repository: https://github.com/Rabiabbasi66/devops-monitor-pro
 
 ## AgriScan 3D
-AgriScan 3D is Fazal's final-year project. It detects plant disease from drone or plant images using an Ultralytics YOLOv8 image classification model. The stack includes FastAPI, MongoDB and a WebGPU 3D field map. It combines AI image classification with a full-stack web interface and 3D visualization.
+AgriScan 3D is Fazal's final-year project. It detects plant disease from drone or plant images using an Ultralytics YOLOv8 image classification model. The stack includes FastAPI, MongoDB and an interactive Three.js 3D field map. It combines AI image classification with a full-stack web interface and 3D visualization.
 - Live demo: https://agriscan-3d.vercel.app/
 - GitHub repository: https://github.com/Rabiabbasi66/Agriscan-3D-frontend
 
 ## AI Chat Application
-The AI Chat Application is an LLM chat app with a React frontend and a FastAPI backend. It streams LLM replies over WebSockets. It shows Fazal's ability to build AI-powered real-time web apps.
+The AI Chat Application is a real-time chat app with a vanilla JavaScript frontend and a FastAPI backend. Users register, sign in, create chat sessions and exchange messages over WebSockets, with sessions and messages stored in MongoDB and protected by JWT authentication. Its AI reply layer is currently a mock service designed to be replaced with a hosted LLM, so Fazal does not claim it runs a production LLM.
 - Live demo: https://chat-app-steel-alpha.vercel.app/
 - GitHub repository: https://github.com/Rabiabbasi66/Chat-app
 
 ## 3D Portfolio Website
-The 3D Portfolio Website is this site. It uses a Three.js hero scene and a FastAPI + MongoDB contact backend. It is deployed on Vercel and showcases Fazal's projects, skills and AI workflow.
+The 3D Portfolio Website is this site. It uses a Three.js hero scene, a FastAPI + MongoDB contact backend and a RAG chat assistant that answers questions about Fazal. It is deployed on Vercel and showcases Fazal's projects, skills and AI workflow.
 - Live demo: https://fazal-rabbi-abbasi-website.vercel.app/
 - GitHub repository: https://github.com/Rabiabbasi66/Fazal-Rabbi-Abbasi-Website
 
