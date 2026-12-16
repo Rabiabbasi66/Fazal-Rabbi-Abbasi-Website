@@ -67,7 +67,7 @@
   <link rel="preload" href="images/fazal-480.webp" as="image" type="image/webp">
   <!-- Three.js is decorative and loads after `load`; preconnect warms the CDN connection -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="style.css?v=16">
+  <link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -136,10 +136,10 @@
               <p class="status mono"><span class="status__dot" aria-hidden="true"></span>Open to internships &amp; entry-level roles</p>
 
               <!-- Headline words are pre-rendered and slide in once on load.
-                   The role line then cycles through fields with transform/opacity.
+                   The role line types and erases letter by letter.
                    Fixed line heights reserve space, so the card never shifts. -->
               <h1 class="typer" id="hero-title"
-                  aria-label="Hi, I'm Fazal-E-Rabbi Abbasi, Full Stack Web Developer, AI Engineer, Android and iOS App Developer, Python and FastAPI Developer, Linux and Docker Enthusiast">
+                  aria-label="Hi, I'm Fazal-E-Rabbi Abbasi, Full Stack Web Developer, AI Engineer, Python Developer, Android and iOS App Developer, Linux and Docker Enthusiast">
                 <span class="typer__line typer__greet" aria-hidden="true">
                   <span class="typer__word" style="--wi:0">Hi,</span> <span class="typer__word" style="--wi:1">I'm</span>
                 </span>
@@ -148,13 +148,7 @@
                 </span>
                 <span class="typer__line typer__role mono" aria-hidden="true">
                   <span class="typer__word" style="--wi:4">I'm</span> <span class="typer__word" style="--wi:5">a</span>
-                  <span class="typer__role-rotator" data-role-rotator>
-                    <span class="typer__role-item is-active"><span class="typer__word" style="--wi:6">Full</span> <span class="typer__word" style="--wi:7">Stack</span> <span class="typer__word" style="--wi:8">Web</span> <span class="typer__word" style="--wi:9">Developer</span><span class="typer__cursor" aria-hidden="true"></span></span>
-                    <span class="typer__role-item">AI Engineer<span class="typer__cursor" aria-hidden="true"></span></span>
-                    <span class="typer__role-item">Android &amp; iOS App Developer<span class="typer__cursor" aria-hidden="true"></span></span>
-                    <span class="typer__role-item">Python &amp; FastAPI Developer<span class="typer__cursor" aria-hidden="true"></span></span>
-                    <span class="typer__role-item">Linux &amp; Docker Enthusiast<span class="typer__cursor" aria-hidden="true"></span></span>
-                  </span>
+                  <span class="typer__role-text" data-role-typer>Full Stack Web Developer</span><span class="typer__cursor" aria-hidden="true"></span>
                 </span>
               </h1>
             </div>
@@ -556,7 +550,7 @@
     <symbol id="i-skill-netlify" viewBox="0 0 24 24"><path d="M12 3 21 12l-9 9-9-9 9-9Z"/><path d="M8 12h8"/></symbol>
   </svg>
 
-  <script src="main.js?v=18" defer></script>
+  <script src="main.js?v=20" defer></script>
   <script>
     // The 3D hero is decorative: fetch three.js + WebGL init only after the
     // page has loaded and the main thread is idle, so it never competes with

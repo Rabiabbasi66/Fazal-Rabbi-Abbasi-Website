@@ -209,25 +209,51 @@ const SKILLS = [
   }
 
   /* ==========================================================================
-     Hero headline — words slide in once via CSS (see .typer__word), then
-     the role line cycles through fields with transform/opacity only.
+     Hero headline — greeting/name words slide in once via CSS, then the role
+     line types one letter at a time and cycles through fields.
      The Three.js background lives in three-scene.js and reacts to the pointer.
      ========================================================================== */
-  const roleRotator = document.querySelector('[data-role-rotator]');
-  if (roleRotator && !reduceMotion) {
-    const roles = Array.from(roleRotator.querySelectorAll('.typer__role-item'));
-    if (roles.length > 1) {
-      let activeIndex = 0;
-      window.setInterval(() => {
-        const current = roles[activeIndex];
-        activeIndex = (activeIndex + 1) % roles.length;
-        const next = roles[activeIndex];
-        current.classList.remove('is-active');
-        current.classList.add('is-leaving');
-        next.classList.add('is-active');
-        window.setTimeout(() => current.classList.remove('is-leaving'), 420);
-      }, 2600);
-    }
+  const roleTyper = document.querySelector('[data-role-typer]');
+  if (roleTyper) {
+    const ROLES = [
+      'Full Stack Web Developer',
+      'AI Engineer',
+      'Python Developer',
+      'Android & iOS App Developer',
+      'Linux & Docker Enthusiast',
+    ];
+    const TYPE_MS = 55;
+    const ERASE_MS = 30;
+    const HOLD_MS = 1200;
+    let roleIndex = 0;
+    let charIndex = 0;
+    let erasing = false;
+
+    const tick = () => {
+      const role = ROLES[roleIndex];
+      if (!erasing) {
+        charIndex += 1;
+        roleTyper.textContent = role.slice(0, charIndex);
+        if (charIndex >= role.length) {
+          window.setTimeout(() => { erasing = true; tick(); }, HOLD_MS);
+          return;
+        }
+        window.setTimeout(tick, TYPE_MS);
+      } else {
+        charIndex -= 1;
+        roleTyper.textContent = role.slice(0, charIndex);
+        if (charIndex <= 0) {
+          erasing = false;
+          roleIndex = (roleIndex + 1) % ROLES.length;
+          window.setTimeout(tick, 180);
+          return;
+        }
+        window.setTimeout(tick, ERASE_MS);
+      }
+    };
+
+    roleTyper.textContent = '';
+    window.setTimeout(tick, 350);
   }
 
   /* ==========================================================================
