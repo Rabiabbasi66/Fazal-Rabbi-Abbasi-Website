@@ -98,12 +98,12 @@ The backend project is `https://fazal-rabbi-abbasi-website-dcbx.vercel.app`.
 
 ## 5. Deploy the frontend
 
-The static site is a separate Vercel project at `https://fazal-rabbi-abbasi-website.vercel.app/`. Push `index.html`, `style.css`, `main.js`, `chat.js`, `three-scene.js`, `robots.txt`, `sitemap.xml`, `vercel.json` and the CV PDF. Vercel serves them as static files.
+The static site is a separate Vercel project at `https://fazal-rabbi-abbasi-website.vercel.app/`. Push `index.html`, `style.css`, `main.js`, `chat.js`, `favicon.svg`, `og-image.jpg`, `devops-monitor-pro.svg`, `fonts/`, `images/`, `robots.txt`, `sitemap.xml`, `vercel.json` and the CV PDF. Vercel serves them as static files.
 
-- `vercel.json` adds Content-Security-Policy (allowing self, inline styles/scripts used by the page, `cdn.jsdelivr.net` for Three.js, GitHub avatars, `api.github.com` and the backend origin), HSTS, nosniff, Referrer-Policy, X-Frame-Options and Permissions-Policy.
+- `vercel.json` adds a strict Content-Security-Policy (self-hosted scripts, styles, fonts and images, plus the backend origin and Formspree for the contact form), HSTS, nosniff, Referrer-Policy, X-Frame-Options and Permissions-Policy.
 - `robots.txt` and `sitemap.xml` point to the canonical URL.
 - The CV download link serves `Fazal_Rabbi_Abbasi_CV.pdf`.
-- Three.js is loaded only on wide screens with a fine pointer and without reduced motion/save-data, so mobile does not pay its JavaScript cost.
+- Fonts are self-hosted, and there is no third-party JavaScript runtime dependency.
 
 ## 6. Security and operations notes
 

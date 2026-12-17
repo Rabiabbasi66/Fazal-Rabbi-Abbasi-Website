@@ -7,10 +7,10 @@ Fazal-E-Rabbi Abbasi is a Full Stack Web Developer & AI Engineer from Abbottabad
 Yes. Fazal is open to internships and entry-level roles, on-site in Abbottabad or remote. He is also open to freelance projects.
 
 ## 3. What is Fazal's tech stack?
-His main tech stack is Python, FastAPI, React, JavaScript, MongoDB, PostgreSQL, Docker, Linux, Git and GitHub. He also works with Redis, Nginx, CI/CD with GitHub Actions and Jenkins, Vercel, Netlify and REST APIs.
+His main tech stack is Python, FastAPI, React, JavaScript, MongoDB, PostgreSQL, Docker, Linux, Git and GitHub. He also works with Redis, Nginx, CI/CD with GitHub Actions, Vercel, Netlify and REST APIs.
 
 ## 4. What projects has Fazal built?
-Fazal has built 5+ end-to-end applications. Featured projects include DevOps Monitor Pro, AgriScan 3D, the AI Chat Application and this 3D Portfolio Website.
+Fazal has built 5+ end-to-end applications. Featured projects include DevOps Monitor Pro, AgriScan 3D, the AI Chat Application and the Portfolio Website.
 
 ## 5. What is Fazal's final-year project?
 AgriScan 3D is his final-year project. It detects plant disease from drone or plant images using YOLOv8, with a FastAPI backend, MongoDB and a Three.js 3D field map.

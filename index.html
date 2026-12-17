@@ -6,8 +6,8 @@
   <title>Fazal-E-Rabbi Abbasi | Full Stack Web Developer &amp; AI Engineer</title>
   <meta name="description" content="Fazal-E-Rabbi Abbasi, Full Stack Web Developer &amp; AI Engineer. Python, FastAPI, React, MongoDB, Docker, CI/CD, LLMs. Final-year student in Abbottabad, Pakistan.">
   <meta name="author" content="Fazal-E-Rabbi Abbasi">
-  <meta name="theme-color" id="meta-theme-color" content="#FAF7F2">
-  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="color-scheme" content="light">
   <link rel="canonical" href="https://fazal-rabbi-abbasi-website.vercel.app/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
@@ -46,134 +46,68 @@
   }
   </script>
 
-  <!-- Apply saved/system theme before first paint (no flash) -->
-  <script>
-    (function () {
-      var t = null;
-      try { t = localStorage.getItem('theme'); } catch (e) {}
-      if (t !== 'dark' && t !== 'light') {
-        t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      }
-      document.documentElement.dataset.theme = t;
-      document.documentElement.style.colorScheme = t;
-      var meta = document.getElementById('meta-theme-color');
-      if (meta) meta.content = t === 'dark' ? '#1C1917' : '#FAF7F2';
-    })();
-  </script>
-
   <!-- Self-hosted fonts + critical hero image -->
+  <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="images/fazal-480.webp" as="image" type="image/webp">
-  <!-- Three.js is decorative and loads after `load`; preconnect warms the CDN connection -->
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="stylesheet" href="style.css?v=24">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Slim scroll progress bar: revealed by main.js when motion is allowed -->
-  <div class="scroll-progress" id="scroll-progress" aria-hidden="true" hidden><span class="scroll-progress__bar"></span></div>
+  <div class="scroll-progress" aria-hidden="true"><span class="scroll-progress__bar" id="scroll-progress-bar"></span></div>
 
   <!-- ============ NAVBAR ============ -->
   <header class="nav" id="nav">
     <div class="container nav__inner">
-      <a href="#home" class="brand" title="Fazal-E-Rabbi Abbasi — Full Stack Web Developer &amp; AI Engineer">
-        <span class="brand__mark" aria-hidden="true">FRA</span>
-        <span class="brand__name">Fazal-E-Rabbi Abbasi</span>
-        <span class="sr-only">— back to top</span>
-      </a>
+      <a href="#home" class="brand" aria-label="fazal.dev — back to top">fazal<span class="brand__dot">.</span>dev<span class="brand__underscore">_</span></a>
 
-      <button class="nav__toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
-        <span class="nav__toggle-bar"></span>
-        <span class="nav__toggle-bar"></span>
-        <span class="nav__toggle-bar"></span>
-      </button>
-
-      <nav class="nav__side" aria-label="Primary">
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
-          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 14.2A8.5 8.5 0 0 1 9.8 3.6a8.5 8.5 0 1 0 10.6 10.6Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-        </button>
-        <ul class="nav__menu" id="nav-menu">
-          <li><a class="nav__link" href="#about">About</a></li>
-          <li><a class="nav__link" href="#projects">Projects</a></li>
-          <li><a class="nav__link" href="#github">GitHub</a></li>
-          <li><a class="nav__link" href="#skills">Skills</a></li>
-          <li><a class="nav__link" href="#ai-workflow">AI Workflow</a></li>
-          <li><a class="nav__link" href="#contact">Contact</a></li>
+      <nav class="nav__menu" id="nav-menu" aria-label="Primary">
+        <ul>
+          <li><a class="nav__link" href="#about">about</a></li>
+          <li><a class="nav__link" href="#build">what i build</a></li>
+          <li><a class="nav__link" href="#skills">skills</a></li>
+          <li><a class="nav__link" href="#projects">projects</a></li>
+          <li><a class="nav__link" href="#education">education</a></li>
+          <li><a class="nav__link" href="#contact">contact</a></li>
         </ul>
       </nav>
+
+      <div class="nav__actions">
+        <a class="btn btn--primary btn--sm" href="#contact">Hire me</a>
+        <button class="nav__toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main id="main">
     <!-- ============ HERO ============ -->
     <section class="hero" id="home" aria-labelledby="hero-title">
-      <!-- Three.js background (decorative) -->
-      <canvas class="hero__canvas" id="hero-canvas" aria-hidden="true"></canvas>
-
       <div class="container hero__grid">
-        <div class="hero__media">
-          <figure class="photo tilt" data-tilt>
-            <img
-              src="images/fazal-480.webp"
-              srcset="images/fazal-360.webp 360w, images/fazal-480.webp 480w, images/fazal-720.webp 720w"
-              sizes="(max-width: 860px) 220px, 420px"
-              width="480" height="720"
-              alt="Portrait of Fazal-E-Rabbi Abbasi in a grey blazer in an office"
-              fetchpriority="high" decoding="async">
-          </figure>
-        </div>
+        <div class="hero__content">
+          <p class="status-pill mono">
+            <span class="status-pill__dot" aria-hidden="true"></span>
+            <span class="sr-only">status: open to internships</span>
+            <span class="status-pill__text" aria-hidden="true" data-status-typer>status: open_to_internships</span>
+            <span class="status-pill__cursor" aria-hidden="true"></span>
+          </p>
 
-        <div class="hero__text">
-          <div class="terminal">
-            <div class="terminal__bar">
-              <span class="terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="terminal__label mono">~/fazal $ whoami</span>
-            </div>
-
-            <div class="terminal__body">
-              <p class="status mono"><span class="status__dot" aria-hidden="true"></span>Open to internships &amp; entry-level roles</p>
-
-              <!-- Headline words are pre-rendered and slide in once on load.
-                   The role line types and erases letter by letter.
-                   Fixed line heights reserve space, so the card never shifts. -->
-              <h1 class="typer" id="hero-title"
-                  aria-label="Hi, I'm Fazal-E-Rabbi Abbasi, Full Stack Web Developer &amp; AI Engineer">
-                <span class="typer__line typer__greet" aria-hidden="true">
-                  <span class="typer__word" style="--wi:0">Hi,</span> <span class="typer__word" style="--wi:1">I'm</span>
-                </span>
-                <span class="typer__line typer__name" aria-hidden="true">
-                  <span class="typer__word" style="--wi:2">Fazal-E-Rabbi</span> <span class="typer__word" style="--wi:3">Abbasi</span>
-                </span>
-                <span class="typer__line typer__role mono" aria-hidden="true">
-                  <span class="typer__role-text" data-role-typer>Full Stack Web Developer</span><span class="typer__cursor" aria-hidden="true"></span>
-                </span>
-              </h1>
-            </div>
-          </div>
+          <h1 class="hero__title" id="hero-title">
+            Hi, I'm Fazal. I build <span class="text-teal">web apps &amp; AI products.</span>
+          </h1>
 
           <p class="hero__intro">
-            I build full-stack web apps and AI-powered products from database to deployment, using Python,
-            FastAPI, React, Docker and CI/CD. I am a final-year software engineering student looking for an
-            internship or entry-level role.
+            Full Stack Web Developer &amp; AI Engineer based in Abbottabad, Pakistan. I build complete
+            products from database to deployment with Python, FastAPI, React, Docker and CI/CD.
           </p>
 
           <div class="hero__actions">
-            <a href="#projects" class="btn btn--primary">View Projects</a>
-            <a href="Fazal_Rabbi_Abbasi_CV.pdf" class="btn btn--outline" download="Fazal_Rabbi_Abbasi_CV.pdf">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Download CV
-            </a>
+            <a class="btn btn--primary" href="#contact">Hire me</a>
+            <a class="btn btn--secondary" href="#projects">View work</a>
           </div>
-
-          <ul class="hero__highlights" aria-label="Highlights">
-            <li>Web apps</li>
-            <li>AI / LLM apps</li>
-            <li>Docker + CI/CD</li>
-            <li>Flutter &amp; React Native</li>
-          </ul>
 
           <ul class="socials" aria-label="Social profiles">
             <li>
@@ -187,372 +121,400 @@
               </a>
             </li>
             <li>
-              <a class="social" href="https://www.instagram.com/fazal_rabbi2816/" target="_blank" rel="noopener noreferrer" aria-label="Instagram profile">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-instagram"/></svg>
+              <a class="social" href="#" data-email-link data-email-user="cmFiaWYxODIw" data-email-domain="Z21haWwuY29t" aria-label="Email Fazal">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg>
+              </a>
+            </li>
+            <li>
+              <a class="social" href="https://wa.me/923110853195?text=Hello%20Fazal%20I%20saw%20your%20portfolio%20and%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Fazal">
+                <svg viewBox="0 0 448 512" aria-hidden="true"><use href="#i-whatsapp"/></svg>
               </a>
             </li>
           </ul>
         </div>
+
+        <div class="hero__visual">
+          <div class="hero-portrait">
+            <span class="arc arc--one" aria-hidden="true"></span>
+            <span class="arc arc--two" aria-hidden="true"></span>
+            <div class="hero-portrait__disc">
+              <img
+                src="images/fazal-480.webp"
+                srcset="images/fazal-360.webp 360w, images/fazal-480.webp 480w, images/fazal-720.webp 720w"
+                sizes="(max-width: 919px) 78vw, 360px"
+                width="480" height="720"
+                alt="Portrait of Fazal-E-Rabbi Abbasi in a grey blazer in an office"
+                fetchpriority="high" decoding="async">
+            </div>
+            <div class="floating-card">
+              <span class="floating-card__dot" aria-hidden="true"></span>
+              Software Engineering Student
+            </div>
+          </div>
+
+          <div class="hero-stats" aria-label="Key stats">
+            <div class="stat">
+              <span class="stat__num">3+</span>
+              <span class="stat__label">years experience</span>
+            </div>
+            <div class="stat">
+              <span class="stat__num">4</span>
+              <span class="stat__label">projects</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TECH STRIP ============ -->
+    <section class="tech-strip" aria-label="Technologies I work with">
+      <div class="tech-strip__track">
+        <ul class="tech-strip__list">
+          <li>Python</li><li>FastAPI</li><li>React</li><li>JavaScript</li><li>HTML</li><li>CSS</li>
+          <li>Three.js</li><li>MongoDB</li><li>PostgreSQL</li><li>Redis</li><li>Docker</li><li>Linux</li>
+          <li>Nginx</li><li>Git</li><li>GitHub Actions</li><li>Vercel</li><li>Netlify</li>
+          <li>Streamlit</li><li>Flutter</li><li>React Native</li>
+        </ul>
+        <ul class="tech-strip__list" aria-hidden="true">
+          <li>Python</li><li>FastAPI</li><li>React</li><li>JavaScript</li><li>HTML</li><li>CSS</li>
+          <li>Three.js</li><li>MongoDB</li><li>PostgreSQL</li><li>Redis</li><li>Docker</li><li>Linux</li>
+          <li>Nginx</li><li>Git</li><li>GitHub Actions</li><li>Vercel</li><li>Netlify</li>
+          <li>Streamlit</li><li>Flutter</li><li>React Native</li>
+        </ul>
       </div>
     </section>
 
     <!-- ============ ABOUT ============ -->
     <section class="section" id="about" aria-labelledby="about-title">
       <div class="container">
-        <header class="section__head" data-stagger>
-          <p class="eyebrow mono">01 / about</p>
-          <h2 class="section__title" id="about-title">Full Stack Developer &amp; AI Engineer</h2>
+        <header class="section-head reveal">
+          <p class="section-label mono">&lt; about /&gt;</p>
+          <h2 class="section-title" id="about-title">Full Stack Developer &amp; AI Engineer</h2>
         </header>
 
-        <div class="about">
-          <div class="about__copy reveal">
+        <div class="about-grid">
+          <div class="about-copy reveal">
             <p>
-              I am an 8th-semester BS Software Engineering student. I build complete products: React interfaces,
-              FastAPI services, MongoDB and MySQL data, and Docker and CI/CD to ship them. I care about APIs that
-              behave predictably and code another developer can read.
+              I am a final-year (8th semester) BS Software Engineering student at Sarhad University of
+              Science &amp; IT, Peshawar, studying from 2023 to 2027. I build full-stack products with
+              React, FastAPI, MongoDB and PostgreSQL, and package them with Docker and CI/CD.
             </p>
             <p>
-              I understand how large language models work (tokens, next-token prediction, context limits) and I use
-              AI tools to speed up code implementation. The idea, the logic and the architecture are mine, and I
-              review and test every output before it ships. I also know Flutter and React Native for Android and iOS apps.
+              I understand how LLMs work — tokens, next-token prediction, context windows and
+              hallucination — and I use AI tools to speed up implementation while owning the idea,
+              logic and architecture. I also know Flutter and React Native for Android and iOS.
             </p>
+            <ul class="about-meta mono" aria-label="Quick facts">
+              <li>Abbottabad, Pakistan</li>
+              <li>On-site &amp; remote</li>
+              <li>English / Urdu</li>
+            </ul>
           </div>
 
-          <ul class="facts" aria-label="Quick facts" data-stagger>
-            <li class="fact">
-              <span class="fact__label mono">Degree</span>
-              <span class="fact__value">BS Software Engineering</span>
-              <span class="fact__meta">Sarhad University of Science &amp; IT, Peshawar (2023 to 2027)</span>
-            </li>
-            <li class="fact">
-              <span class="fact__label mono">Semester</span>
-              <span class="fact__value">8th (final year)</span>
-              <span class="fact__meta">Based in Abbottabad, Pakistan</span>
-            </li>
-            <li class="fact">
-              <span class="fact__label mono">Focus</span>
-              <span class="fact__value">Full-stack web, AI / LLM apps, Docker and CI/CD</span>
-            </li>
-          </ul>
+          <figure class="about-logo corner-frame reveal">
+            <div class="about-logo__inner">
+              <div class="about-logo__mark" aria-hidden="true">FRA</div>
+              <p class="about-logo__name">Fazal-E-Rabbi Abbasi</p>
+              <p class="about-logo__handle mono">fazal.dev_</p>
+              <span class="about-logo__rule" aria-hidden="true"></span>
+              <p class="about-logo__role mono">Full Stack Web Developer &amp; AI Engineer</p>
+            </div>
+          </figure>
         </div>
       </div>
     </section>
 
-    <!-- ============ PROJECTS ============ -->
-    <section class="section section--alt" id="projects" aria-labelledby="projects-title">
+    <!-- ============ WHAT I CAN BUILD ============ -->
+    <section class="section section--light" id="build" aria-labelledby="build-title">
       <div class="container">
-        <header class="section__head" data-stagger>
-          <p class="eyebrow mono">02 / projects</p>
-          <h2 class="section__title" id="projects-title">Selected work</h2>
-          <p class="section__lead">Full-stack and AI projects I built and deployed.</p>
+        <header class="section-head reveal">
+          <p class="section-label mono">&lt; what_i_build /&gt;</p>
+          <h2 class="section-title" id="build-title">What I can build</h2>
+          <p class="section-lead">Full-stack web products, AI-assisted tools and the delivery pipeline around them.</p>
         </header>
 
-        <div class="project-filters reveal" role="group" aria-label="Filter projects" data-project-filters>
-          <button type="button" data-filter="all" aria-pressed="true" aria-controls="projects-grid">All</button>
-          <button type="button" data-filter="ai" aria-pressed="false" aria-controls="projects-grid">AI</button>
-          <button type="button" data-filter="full-stack" aria-pressed="false" aria-controls="projects-grid">Full stack</button>
-          <button type="button" data-filter="devops" aria-pressed="false" aria-controls="projects-grid">DevOps</button>
-        </div>
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6 3 12l5 6M16 6l5 6-5 6M14 4l-4 16"/></svg>
+            </div>
+            <h3>Full-stack web applications</h3>
+            <p>Responsive React and JavaScript interfaces backed by FastAPI and REST APIs, with authentication, validation, WebSockets and MongoDB or PostgreSQL.</p>
+            <ul class="project-tags" aria-label="Technologies">
+              <li>React</li><li>FastAPI</li><li>MongoDB</li><li>PostgreSQL</li>
+            </ul>
+          </article>
 
-        <ul class="projects" id="projects-grid" data-stagger>
-          <li data-categories="full-stack devops">
-            <article class="card tilt" data-tilt>
-              <div class="card__media">
-                <img src="devops-monitor-pro.svg" width="800" height="450" loading="lazy" decoding="async" alt="DevOps Monitor Pro dashboard showing live CPU, RAM and disk charts">
-              </div>
-              <div class="card__body">
-                <h3 class="card__title">DevOps Monitor Pro</h3>
-                <p class="card__desc">Infrastructure monitoring and alerting platform that tracks Windows machines in real time (CPU, RAM, disk) through a dedicated agent, with a WebSockets live feed.</p>
-                <div class="case">
-                  <p class="case__row"><span class="case__label mono">Problem</span><span class="case__text">No single view of fleet health — checking each Windows machine by hand does not scale.</span></p>
-                  <p class="case__row"><span class="case__label mono">Built</span><span class="case__text">A Python agent on each machine streams CPU, RAM and disk metrics to a FastAPI service over WebSockets, with a Streamlit dashboard, JWT auth, MongoDB history, Docker packaging and a GitHub Actions release pipeline.</span></p>
-                  <p class="case__row case__row--result"><span class="case__label mono">Result</span><span class="case__text">Live fleet metrics in one dashboard, shipped via a one-click Windows agent installer.</span></p>
-                </div>
-                <ul class="tags" aria-label="Tech stack">
-                  <li>Full stack</li><li>Python</li><li>FastAPI</li><li>Streamlit</li><li>MongoDB</li><li>WebSockets</li><li>JWT</li><li>Docker</li><li>CI/CD</li><li>GitHub Actions</li>
-                </ul>
-                <div class="card__links">
-                  <a href="https://devops-monitor-pro-ncfzbp7999gwequkrpd4ad.streamlit.app/" target="_blank" rel="noopener noreferrer">Live<span class="sr-only"> demo of DevOps Monitor Pro</span></a>
-                  <a href="https://github.com/Rabiabbasi66/devops-monitor-pro" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> repository for DevOps Monitor Pro</span></a>
-                  <a href="https://github.com/Rabiabbasi66/devops-monitor-pro/releases/latest/download/DevOpsMonitorAgent-Setup.exe" rel="noopener noreferrer">Windows Agent<span class="sr-only"> download</span></a>
-                </div>
-              </div>
-            </article>
-          </li>
+          <article class="service-card reveal">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.8 2.8M14.9 14.9l2.8 2.8M17.7 6.3l-2.8 2.8M9.1 14.9l-2.8 2.8"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+            <h3>AI &amp; computer vision</h3>
+            <p>A RAG portfolio assistant with Gemini embeddings, LLM-assisted workflows, and Ultralytics YOLOv8 image classification paired with an interactive Three.js 3D map.</p>
+            <ul class="project-tags" aria-label="Technologies">
+              <li>Python</li><li>LLMs</li><li>YOLOv8</li><li>Three.js</li>
+            </ul>
+          </article>
 
-          <li data-categories="ai full-stack">
-            <article class="card tilt" data-tilt>
-              <div class="card__media">
-                <img src="images/agriscan.webp" srcset="images/agriscan-600.webp 600w, images/agriscan.webp 960w" sizes="(max-width: 700px) 85vw, 516px" width="960" height="759" loading="lazy" decoding="async" alt="AgriScan 3D crop mapping interface">
-              </div>
-              <div class="card__body">
-                <h3 class="card__title">AgriScan 3D <span class="card__badge mono">Final Year Project</span></h3>
-                <p class="card__desc">AI-assisted plant disease detection from drone and plant images: YOLOv8 model, FastAPI + MongoDB backend and an interactive Three.js 3D field map.</p>
-                <div class="case">
-                  <p class="case__row"><span class="case__label mono">Problem</span><span class="case__text">Scouting crops for disease means walking fields — early detection needs per-plant detail at scale.</span></p>
-                  <p class="case__row"><span class="case__label mono">Built</span><span class="case__text">A crop image is classified with Ultralytics YOLOv8 and projected as a marker on an interactive Three.js field map, with FastAPI and MongoDB handling predictions and history.</span></p>
-                  <p class="case__row case__row--result"><span class="case__label mono">Result</span><span class="case__text">Interactive 3D crop-health map generated from uploaded crop imagery.</span></p>
-                </div>
-                <ul class="tags" aria-label="Tech stack">
-                  <li>AI</li><li>Computer vision</li><li>YOLOv8</li><li>FastAPI</li><li>MongoDB</li>
-                </ul>
-                <div class="card__links">
-                  <a href="https://agriscan-3d.vercel.app/" target="_blank" rel="noopener noreferrer">Live<span class="sr-only"> demo of AgriScan 3D</span></a>
-                  <a href="https://github.com/Rabiabbasi66/Agriscan-3D-frontend" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> repository for AgriScan 3D</span></a>
-                </div>
-              </div>
-            </article>
-          </li>
-
-          <li data-categories="ai full-stack">
-            <article class="card tilt" data-tilt>
-              <div class="card__media">
-                <img src="images/ai-chat.webp" srcset="images/ai-chat-600.webp 600w, images/ai-chat.webp 960w" sizes="(max-width: 700px) 85vw, 516px" width="960" height="720" loading="lazy" decoding="async" alt="AI Chat Application conversation screen">
-              </div>
-              <div class="card__body">
-                <h3 class="card__title">AI Chat Application</h3>
-                <p class="card__desc">Real-time chat application with accounts, conversation history and a mock AI reply service.</p>
-                <div class="case">
-                  <p class="case__row"><span class="case__label mono">Problem</span><span class="case__text">Chat UIs feel dead when responses lag — the goal was real-time conversations with saved history.</span></p>
-                  <p class="case__row"><span class="case__label mono">Built</span><span class="case__text">A vanilla JavaScript frontend with a FastAPI and MongoDB backend, JWT accounts, WebSocket messaging and a mock AI reply service designed to be swapped for a hosted LLM.</span></p>
-                  <p class="case__row case__row--result"><span class="case__label mono">Result</span><span class="case__text">Real-time chat app with accounts and message history.</span></p>
-                </div>
-                <ul class="tags" aria-label="Tech stack">
-                  <li>JavaScript</li><li>FastAPI</li><li>WebSockets</li><li>MongoDB</li><li>JWT</li><li>Mock AI</li>
-                </ul>
-                <div class="card__links">
-                  <a href="https://chat-app-steel-alpha.vercel.app/" target="_blank" rel="noopener noreferrer">Live<span class="sr-only"> demo of AI Chat Application</span></a>
-                  <a href="https://github.com/Rabiabbasi66/Chat-app" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> repository for AI Chat Application</span></a>
-                </div>
-              </div>
-            </article>
-          </li>
-
-          <li data-categories="full-stack">
-            <article class="card tilt" data-tilt>
-              <div class="card__media">
-                <img src="images/portfolio.webp" srcset="images/portfolio-600.webp 600w, images/portfolio.webp 960w" sizes="(max-width: 700px) 85vw, 516px" width="960" height="536" loading="lazy" decoding="async" alt="Earlier version of this portfolio website">
-              </div>
-              <div class="card__body">
-                <h3 class="card__title">3D Portfolio Website</h3>
-                <p class="card__desc">This site: a hand-written portfolio with a subtle Three.js hero, typing headline, CSS 3D tilt and a responsive layout. Includes a RAG chatbot that answers questions about me.</p>
-                <div class="case">
-                  <p class="case__row"><span class="case__label mono">Problem</span><span class="case__text">A portfolio that reads like every other template does not get remembered.</span></p>
-                  <p class="case__row"><span class="case__label mono">Built</span><span class="case__text">Hand-written HTML, CSS and JavaScript — subtle Three.js hero, typing headline, CSS 3D tilt — plus a FastAPI and MongoDB contact service deployed on Vercel.</span></p>
-                  <p class="case__row case__row--result"><span class="case__label mono">Result</span><span class="case__text">Fast, animated single-page portfolio with a working contact pipeline.</span></p>
-                </div>
-                <ul class="tags" aria-label="Tech stack">
-                  <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Three.js</li><li>FastAPI</li><li>MongoDB</li>
-                </ul>
-                <div class="card__links">
-                  <a href="https://fazal-rabbi-abbasi-website.vercel.app" target="_blank" rel="noopener noreferrer">Live<span class="sr-only"> portfolio website</span></a>
-                  <a href="https://github.com/Rabiabbasi66/Fazal-Rabbi-Abbasi-Website" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> repository for the portfolio website</span></a>
-                </div>
-              </div>
-            </article>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ============ GITHUB ============ -->
-    <section class="section" id="github" aria-labelledby="github-title">
-      <div class="container">
-        <header class="section__head" data-stagger>
-          <p class="eyebrow mono">03 / open source</p>
-          <h2 class="section__title" id="github-title">On GitHub</h2>
-          <p class="section__lead">Repos I actually ship to — recent work, experiments and tools, pulled live from the GitHub API.</p>
-        </header>
-
-        <!-- Populated by main.js only when this section scrolls into view,
-             so the API call never touches the critical loading path. -->
-        <div class="gh reveal" id="gh-root">
-          <p class="gh__loading mono" role="status">Loading GitHub activity…</p>
+          <article class="service-card reveal">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="7" r=".8" fill="currentColor" stroke="none"/></svg>
+            </div>
+            <h3>DevOps &amp; deployment</h3>
+            <p>Dockerized services, GitHub Actions CI/CD pipelines, Linux and Nginx hosting, plus monitoring and alerting with real-time dashboards.</p>
+            <ul class="project-tags" aria-label="Technologies">
+              <li>Docker</li><li>CI/CD</li><li>GitHub Actions</li><li>Linux</li><li>Vercel</li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- ============ SKILLS ============ -->
-    <section class="section section--alt" id="skills" aria-labelledby="skills-title">
+    <section class="section" id="skills" aria-labelledby="skills-title">
       <div class="container">
-        <header class="section__head" data-stagger>
-          <p class="eyebrow mono">04 / skills</p>
-          <h2 class="section__title" id="skills-title">Toolkit</h2>
-          <p class="section__lead">What I build with, grouped by how I use it.</p>
+        <header class="section-head reveal">
+          <p class="section-label mono">&lt; skills /&gt;</p>
+          <h2 class="section-title" id="skills-title">Skills</h2>
+          <p class="section-lead">Grouped by how I use them.</p>
         </header>
 
-        <!-- Skill groups and chips are rendered by main.js from the single SKILLS array
-             at the top of that file, so the toolkit only needs editing in one place. -->
-        <div class="skills" data-skills-root data-stagger></div>
+        <div class="skills" data-skills-root></div>
       </div>
     </section>
 
-    <!-- ============ AI WORKFLOW ============ -->
-    <section class="section" id="ai-workflow" aria-labelledby="ai-workflow-title">
+    <!-- ============ PROJECTS ============ -->
+    <section class="section section--light" id="projects" aria-labelledby="projects-title">
       <div class="container">
-        <header class="section__head" data-stagger>
-          <p class="eyebrow mono">05 / ai workflow</p>
-          <h2 class="section__title" id="ai-workflow-title">How I Work With AI</h2>
+        <header class="section-head reveal">
+          <p class="section-label mono">&lt; projects /&gt;</p>
+          <h2 class="section-title" id="projects-title">Selected work</h2>
+          <p class="section-lead">Four projects I built and deployed.</p>
         </header>
 
-        <ul class="ai-cards" data-stagger>
-          <li>
-            <article class="card tilt" data-tilt>
-              <div class="card__body">
-                <h3 class="card__title">I understand the model</h3>
-                <p class="card__desc">Tokens, next-token prediction, context windows, temperature and hallucination. That tells me when to trust an answer and when to check it.</p>
-              </div>
-            </article>
-          </li>
+        <div class="projects-grid">
+          <article class="project-card reveal">
+            <div class="project-card__top">
+              <span class="project-card__num mono">01</span>
+              <span class="live-badge"><span class="live-badge__dot" aria-hidden="true"></span>LIVE</span>
+            </div>
+            <figure class="project-card__media">
+              <img src="devops-monitor-pro.svg" width="800" height="450" loading="lazy" decoding="async" alt="DevOps Monitor Pro dashboard showing live CPU, RAM and disk charts">
+            </figure>
+            <h3>DevOps Monitor Pro</h3>
+            <p class="project-card__desc">Monitoring and alerting for Windows machines with live CPU, RAM and disk metrics.</p>
+            <ul class="project-tags" aria-label="Tech stack">
+              <li>Python</li><li>FastAPI</li><li>Streamlit</li><li>MongoDB</li><li>WebSockets</li><li>JWT</li><li>Docker</li><li>GitHub Actions</li>
+            </ul>
+            <div class="project-card__links">
+              <a class="project-link" href="https://github.com/Rabiabbasi66/devops-monitor-pro" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+              <a class="project-link" href="https://devops-monitor-pro-ncfzbp7999gwequkrpd4ad.streamlit.app/" target="_blank" rel="noopener noreferrer">Live <span aria-hidden="true">↗</span></a>
+              <a class="project-link project-link--muted" href="https://github.com/Rabiabbasi66/devops-monitor-pro/releases/latest/download/DevOpsMonitorAgent-Setup.exe" rel="noopener noreferrer">Agent .exe <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
 
-          <li>
-            <article class="card tilt" data-tilt>
-              <div class="card__body">
-                <h3 class="card__title">I own the idea and the logic</h3>
-                <p class="card__desc">I decide what to build, how the system works and why. I use AI tools to speed up the code implementation, then I review, test and fix the result myself.</p>
-              </div>
-            </article>
-          </li>
+          <article class="project-card reveal">
+            <div class="project-card__top">
+              <span class="project-card__num mono">02</span>
+              <span class="live-badge"><span class="live-badge__dot" aria-hidden="true"></span>LIVE</span>
+            </div>
+            <figure class="project-card__media">
+              <img src="images/agriscan-600.webp" srcset="images/agriscan-600.webp 600w, images/agriscan.webp 960w" sizes="(max-width: 780px) 92vw, 510px" width="960" height="759" loading="lazy" decoding="async" alt="AgriScan 3D crop mapping interface">
+            </figure>
+            <h3>AgriScan 3D</h3>
+            <p class="project-card__desc">AI-assisted plant disease detection from images with an interactive Three.js 3D field map.</p>
+            <ul class="project-tags" aria-label="Tech stack">
+              <li>YOLOv8</li><li>FastAPI</li><li>MongoDB</li><li>Three.js</li><li>React</li>
+            </ul>
+            <div class="project-card__links">
+              <a class="project-link" href="https://github.com/Rabiabbasi66/Agriscan-3D-frontend" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+              <a class="project-link" href="https://agriscan-3d.vercel.app/" target="_blank" rel="noopener noreferrer">Live <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
 
-          <li>
-            <article class="card tilt" data-tilt>
-              <div class="card__body">
-                <h3 class="card__title">I ship production-level apps</h3>
-                <p class="card__desc">Auth, validation, error handling, logging, Docker, CI/CD and monitoring, not just demos.</p>
-              </div>
-            </article>
-          </li>
+          <article class="project-card reveal">
+            <div class="project-card__top">
+              <span class="project-card__num mono">03</span>
+              <span class="live-badge"><span class="live-badge__dot" aria-hidden="true"></span>LIVE</span>
+            </div>
+            <figure class="project-card__media">
+              <img src="images/ai-chat-600.webp" srcset="images/ai-chat-600.webp 600w, images/ai-chat.webp 960w" sizes="(max-width: 780px) 92vw, 510px" width="960" height="720" loading="lazy" decoding="async" alt="AI Chat Application conversation screen">
+            </figure>
+            <h3>AI Chat Application</h3>
+            <p class="project-card__desc">Real-time chat with accounts, stored history and a mock AI reply service.</p>
+            <ul class="project-tags" aria-label="Tech stack">
+              <li>JavaScript</li><li>FastAPI</li><li>WebSockets</li><li>MongoDB</li><li>JWT</li><li>Mock AI</li>
+            </ul>
+            <div class="project-card__links">
+              <a class="project-link" href="https://github.com/Rabiabbasi66/Chat-app" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+              <a class="project-link" href="https://chat-app-steel-alpha.vercel.app/" target="_blank" rel="noopener noreferrer">Live <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
 
-          <li>
-            <article class="card tilt" data-tilt>
-              <div class="card__body">
-                <h3 class="card__title">Web first, mobile next</h3>
-                <p class="card__desc">I build production-level web apps today. I know Flutter and React Native and I am working toward my first Android and iOS app.</p>
-              </div>
-            </article>
-          </li>
-        </ul>
+          <article class="project-card reveal">
+            <div class="project-card__top">
+              <span class="project-card__num mono">04</span>
+              <span class="live-badge"><span class="live-badge__dot" aria-hidden="true"></span>LIVE</span>
+            </div>
+            <figure class="project-card__media">
+              <img src="images/portfolio-preview-600.webp" srcset="images/portfolio-preview-600.webp 600w, images/portfolio-preview.webp 960w" sizes="(max-width: 780px) 92vw, 510px" width="960" height="600" loading="lazy" decoding="async" alt="Portfolio Website homepage with hero headline and portrait">
+            </figure>
+            <h3>Portfolio Website</h3>
+            <p class="project-card__desc">This site: a hand-written responsive portfolio with a RAG chatbot that answers questions about me.</p>
+            <ul class="project-tags" aria-label="Tech stack">
+              <li>HTML</li><li>CSS</li><li>JavaScript</li><li>FastAPI</li><li>MongoDB</li>
+            </ul>
+            <div class="project-card__links">
+              <a class="project-link" href="https://github.com/Rabiabbasi66/Fazal-Rabbi-Abbasi-Website" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+              <a class="project-link" href="https://fazal-rabbi-abbasi-website.vercel.app/" target="_blank" rel="noopener noreferrer">Live <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-        <ol class="ai-flow" aria-label="How I work with AI, step by step" data-stagger>
-          <li><span class="ai-flow__num mono" aria-hidden="true">01</span>Idea and problem</li>
-          <li><span class="ai-flow__num mono" aria-hidden="true">02</span>Logic and architecture (mine)</li>
-          <li><span class="ai-flow__num mono" aria-hidden="true">03</span>Code implementation with AI tools</li>
-          <li><span class="ai-flow__num mono" aria-hidden="true">04</span>Review, test and deploy (mine)</li>
+    <!-- ============ EDUCATION ============ -->
+    <section class="section" id="education" aria-labelledby="education-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-label mono">&lt; education /&gt;</p>
+          <h2 class="section-title" id="education-title">Education &amp; experience</h2>
+        </header>
+
+        <ol class="timeline">
+          <li class="timeline__item reveal">
+            <span class="timeline__year mono">2023 — 2027</span>
+            <h3>BS Software Engineering</h3>
+            <p>Sarhad University of Science &amp; IT, Peshawar · 8th semester (final year)</p>
+            <p>Final-year project: AgriScan 3D — AI plant disease detection with YOLOv8, FastAPI, MongoDB and a Three.js field map.</p>
+          </li>
+          <li class="timeline__item reveal">
+            <span class="timeline__year mono">2024 — 2026</span>
+            <h3>Independent Developer</h3>
+            <p>Remote · Built full-stack and AI projects with React, Python, FastAPI, MongoDB, Docker and CI/CD.</p>
+          </li>
         </ol>
       </div>
     </section>
 
-    <!-- ============ CONTACT ============ -->
-    <section class="section section--alt" id="contact" aria-labelledby="contact-title">
+    <!-- ============ HIRE BANNER ============ -->
+    <section class="hire-banner" aria-labelledby="hire-title">
       <div class="container">
-        <header class="section__head" data-stagger>
-          <p class="eyebrow mono">06 / CONTACT</p>
-          <h2 class="section__title" id="contact-title">Let's build something</h2>
-          <p class="section__lead">Open to internships, entry-level roles and freelance projects. Reach me by email, WhatsApp or the form below.</p>
+        <p class="hire-banner__cmd mono">$ hire --fazal</p>
+        <h2 id="hire-title">Looking for a developer? Let's talk.</h2>
+        <a class="btn btn--primary" href="#contact">Hire me</a>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section section--light" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-label mono">&lt; contact /&gt;</p>
+          <h2 class="section-title" id="contact-title">Let's build something</h2>
+          <p class="section-lead">Open to internships, entry-level roles and freelance projects.</p>
         </header>
 
-        <div class="contact" data-stagger>
-          <div class="contact__info">
-            <ul class="contact__list">
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <p>
+              Based in Abbottabad, Pakistan — available on-site and remotely. Reach me by email,
+              WhatsApp or the form, and I will get back to you as soon as I can.
+            </p>
+
+            <ul class="contact-list">
               <li>
-                <span class="contact__label mono">Email</span>
-                <!-- Address parts are assembled by main.js on click, so the HTML
-                     contains no plain address and no working mailto link. -->
-                <a class="contact__email" href="#" data-email-user="cmFiaWYxODIw" data-email-domain="Z21haWwuY29t">rabif1820 [at] gmail [dot] com</a>
+                <span class="contact-list__label mono">email</span>
+                <a href="#" data-email-link data-email-user="cmFiaWYxODIw" data-email-domain="Z21haWwuY29t">rabif1820 [at] gmail [dot] com</a>
               </li>
               <li>
-                <span class="contact__label mono">WhatsApp</span>
-                <a class="btn btn--outline contact__whatsapp" href="https://wa.me/923110853195?text=Hello%20Fazal%20I%20saw%20your%20portfolio%20and%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer">
-                  <svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><use href="#i-whatsapp"/></svg>
-                  Chat on WhatsApp
-                </a>
+                <span class="contact-list__label mono">whatsapp</span>
+                <a href="https://wa.me/923110853195?text=Hello%20Fazal%20I%20saw%20your%20portfolio%20and%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer">+92 311 0853195</a>
               </li>
               <li>
-                <span class="contact__label mono">Freelance</span>
-                <a href="https://www.upwork.com/freelancers/~014851cdad1612d7e5?companyReference=2031454716732761811&amp;mp_source=share" target="_blank" rel="noopener noreferrer">Upwork profile</a>
-              </li>
-              <li>
-                <span class="contact__label mono">Location</span>
+                <span class="contact-list__label mono">location</span>
                 <span>Abbottabad, Pakistan</span>
               </li>
             </ul>
 
-            <ul class="socials" aria-label="Social profiles">
-              <li><a class="social" href="https://github.com/Rabiabbasi66" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-github"/></svg></a></li>
-              <li><a class="social" href="https://www.linkedin.com/in/fazal-e-rabbi-abbasi-a0200a443/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
-              <li><a class="social" href="https://www.instagram.com/fazal_rabbi2816/" target="_blank" rel="noopener noreferrer" aria-label="Instagram profile"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
-            </ul>
+            <div class="contact-actions">
+              <a class="btn btn--secondary btn--sm" href="Fazal_Rabbi_Abbasi_CV.pdf" download="Fazal_Rabbi_Abbasi_CV.pdf">Download CV</a>
+              <a class="btn btn--secondary btn--sm" href="https://www.upwork.com/freelancers/~014851cdad1612d7e5?companyReference=2031454716732761811&amp;mp_source=share" target="_blank" rel="noopener noreferrer">Upwork</a>
+            </div>
           </div>
 
-          <form class="form" id="contact-form" novalidate>
-            <div class="form__row">
-              <label for="name">Name</label>
+          <form class="contact-form reveal" id="contact-form" novalidate>
+            <div class="field">
+              <label for="name">name</label>
               <input id="name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="100" placeholder="Your name">
             </div>
-            <div class="form__row">
-              <label for="email">Email</label>
+            <div class="field">
+              <label for="email">email</label>
               <input id="email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
             </div>
-            <div class="form__row">
-              <label for="message">Message</label>
+            <div class="field">
+              <label for="message">message</label>
               <textarea id="message" name="message" rows="5" required minlength="10" maxlength="2000" placeholder="Tell me about the role or project"></textarea>
             </div>
-            <!-- Honeypot: hidden from humans, bots fill it and the API ignores the message -->
             <div class="hp-field" aria-hidden="true">
               <label for="website">Website</label>
               <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+              <label for="_gotcha">Leave this empty</label>
+              <input id="_gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
             </div>
             <button type="submit" class="btn btn--primary">Send message</button>
-            <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
           </form>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
+  <footer class="site-footer">
     <div class="container footer__inner">
-      <p>&copy; <span id="year">2026</span> Fazal-E-Rabbi Abbasi — Full Stack Web Developer &amp; AI Engineer. Built by hand with HTML, CSS and a little Three.js.</p>
+      <div class="footer__left">
+        <a href="#home" class="brand" aria-label="fazal.dev — back to top">fazal<span class="brand__dot">.</span>dev<span class="brand__underscore">_</span></a>
+        <p class="footer__copy">&copy; <span id="year">2026</span> Fazal-E-Rabbi Abbasi · Full Stack Web Developer &amp; AI Engineer</p>
+      </div>
+
+      <div class="footer__right">
+        <ul class="socials" aria-label="Social profiles">
+          <li>
+            <a class="social" href="https://github.com/Rabiabbasi66" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-github"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="social" href="https://www.linkedin.com/in/fazal-e-rabbi-abbasi-a0200a443/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-linkedin"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="social" href="#" data-email-link data-email-user="cmFiaWYxODIw" data-email-domain="Z21haWwuY29t" aria-label="Email Fazal">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="social" href="https://wa.me/923110853195?text=Hello%20Fazal%20I%20saw%20your%20portfolio%20and%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Fazal">
+              <svg viewBox="0 0 448 512" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+            </a>
+          </li>
+        </ul>
+        <ul class="footer__links" aria-label="More links">
+          <li><a href="https://www.instagram.com/fazal_rabbi2816/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="https://www.upwork.com/freelancers/~014851cdad1612d7e5?companyReference=2031454716732761811&amp;mp_source=share" target="_blank" rel="noopener noreferrer">Upwork</a></li>
+          <li><a href="Fazal_Rabbi_Abbasi_CV.pdf" download="Fazal_Rabbi_Abbasi_CV.pdf">CV</a></li>
+        </ul>
+      </div>
     </div>
   </footer>
 
-  <!-- Reusable icon symbols (contact section) -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <!-- Reusable icon symbols -->
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
     <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
     <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></symbol>
-    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-whatsapp" viewBox="0 0 448 512"><path fill="currentColor" d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zM223.9 438.7c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></symbol>
-    <!-- Skill chip icon symbols -->
-    <symbol id="i-skill-python" viewBox="0 0 24 24"><path d="M9 4c-2.5 0-4 1.2-4 3v2h6v1H5.5C3.6 10 2 11.2 2 13.5S3.6 17 5.5 17H7v-2.5A2.5 2.5 0 0 1 9.5 12H15a2 2 0 0 0 2-2V7c0-1.8-2-3-6-3H9Z"/><path d="M15 20c2.5 0 4-1.2 4-3v-2h-6v-1h5.5c1.9 0 3.5-1.2 3.5-3.5S20.4 7 18.5 7H17v2.5a2.5 2.5 0 0 1-2.5 2.5H9a2 2 0 0 0-2 2v2c0 1.8 2 3 6 3h2Z"/><circle cx="8.5" cy="7" r=".6" fill="currentColor" stroke="none"/><circle cx="15.5" cy="17" r=".6" fill="currentColor" stroke="none"/></symbol>
-    <symbol id="i-skill-html" viewBox="0 0 24 24"><path d="M8 6 3 12l5 6M16 6l5 6-5 6M14 4l-4 16"/></symbol>
-    <symbol id="i-skill-css" viewBox="0 0 24 24"><path d="M4 4h16l-1.5 16L12 22l-6.5-2L4 4Z"/><path d="M8 8h8l-.4 4H9M9 15.5l3 .8 3-.8"/></symbol>
-    <symbol id="i-skill-javascript" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
-    <symbol id="i-skill-react" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="9" ry="3.5"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(120 12 12)"/></symbol>
-    <symbol id="i-skill-reactnative" viewBox="0 0 24 24"><rect x="3" y="2.5" width="18" height="19" rx="3"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="5.4" ry="2" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="5.4" ry="2" transform="rotate(-30 12 12)"/></symbol>
-    <symbol id="i-skill-flutter" viewBox="0 0 24 24"><path d="M14.5 2.5 4 13l3.2 3.2L20.9 2.5h-6.4Z"/><path d="m10.6 16.2 3.9 3.9 6.4-6.4-3.9-3.9-6.4 6.4Z"/></symbol>
-    <symbol id="i-skill-three" viewBox="0 0 24 24"><path d="M12 2.8 20 7.4v9.2L12 21.2l-8-4.6V7.4L12 2.8Z"/><path d="M12 21.2v-9.2M4 7.4l8 4.6 8-4.6"/></symbol>
-    <symbol id="i-skill-fastapi" viewBox="0 0 24 24"><path d="M12 2.8c3.6 2.1 5.6 5.2 5.6 9.2a5.6 5.6 0 0 1-11.2 0c0-4 2-7.1 5.6-9.2Z"/><circle cx="12" cy="10.8" r="1.6"/><path d="M9 18.3 7 21M15 18.3l2 2.7"/></symbol>
-    <symbol id="i-skill-api" viewBox="0 0 24 24"><path d="M4 8h15l-3-3M20 16H5l3 3"/></symbol>
-    <symbol id="i-skill-redis" viewBox="0 0 24 24"><path d="m12 4 8 3.5-8 3.5-8-3.5L12 4Z"/><path d="m4 11.5 8 3.5 8-3.5M4 15.5l8 3.5 8-3.5"/></symbol>
-    <symbol id="i-skill-postman" viewBox="0 0 24 24"><path d="M21 3 3 10.5l7 3.2L13.5 21 21 3Z"/><path d="m10 13.7 11-10.7"/></symbol>
-    <symbol id="i-skill-mongodb" viewBox="0 0 24 24"><path d="M12 2.5c4.2 4.7 6.5 8 6.5 12A6.5 6.5 0 0 1 12 21a6.5 6.5 0 0 1-6.5-6.5c0-4 2.3-7.3 6.5-12Z"/><path d="M12 2.5V21"/></symbol>
-    <symbol id="i-skill-postgresql" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v14c0 1.7 3.1 3 7 3s7-1.3 7-3V5M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></symbol>
-    <symbol id="i-skill-llm" viewBox="0 0 24 24"><path d="M9.5 4A3.5 3.5 0 0 0 6 7.5c-1.8.6-3 2-3 4a4 4 0 0 0 2.5 3.7A3.5 3.5 0 0 0 9 20.5c1.4 0 2.5-.8 3-2V6a2 2 0 0 0-2.5-2Z"/><path d="M14.5 4A3.5 3.5 0 0 1 18 7.5c1.8.6 3 2 3 4a4 4 0 0 1-2.5 3.7A3.5 3.5 0 0 1 15 20.5c-1.4 0-2.5-.8-3-2V6a2 2 0 0 1 2.5-2Z"/></symbol>
-    <symbol id="i-skill-prompt" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12.5h5"/></symbol>
-    <symbol id="i-skill-token" viewBox="0 0 24 24"><rect x="3" y="5" width="7" height="5" rx="1.5"/><rect x="14" y="5" width="7" height="5" rx="1.5"/><rect x="8.5" y="14" width="7" height="5" rx="1.5"/><path d="M10 7.5h4M12 10v4"/></symbol>
-    <symbol id="i-skill-vision" viewBox="0 0 24 24"><path d="M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.6"/></symbol>
-    <symbol id="i-skill-streamlit" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-5M20 16V6"/></symbol>
-    <symbol id="i-skill-modal" viewBox="0 0 24 24"><path d="M7 18.5h10a4 4 0 0 0 .7-7.9A5.5 5.5 0 0 0 7 9.5 4.5 4.5 0 0 0 7 18.5Z"/></symbol>
-    <symbol id="i-skill-linux" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></symbol>
-    <symbol id="i-skill-docker" viewBox="0 0 24 24"><rect x="3" y="10" width="5.5" height="5"/><rect x="8.5" y="10" width="5.5" height="5"/><rect x="14" y="10" width="5.5" height="5"/><rect x="8.5" y="5" width="5.5" height="5"/><path d="M2.5 18c2 2.5 5.5 3.5 9.5 3.5 4.5 0 8-2 9.5-6"/></symbol>
-    <symbol id="i-skill-nginx" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 4.5 6 4.5 9s-1.5 6-4.5 9c-3-3-4.5-6-4.5-9S9 6 12 3Z"/></symbol>
-    <symbol id="i-skill-git" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 7v10M18 10c0 4-4 5-8 5"/></symbol>
-    <symbol id="i-skill-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
-    <symbol id="i-skill-cicd" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5M6.1 9a7 7 0 0 1 11.5-2L20 9M4 15l2.4 2A7 7 0 0 0 18 15"/></symbol>
-    <symbol id="i-skill-jenkins" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.7 2.7-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21h-3.8v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1-2.7-2.7.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3v-3.8h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1 2.7-2.7.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5V3h3.8v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1 2.7 2.7-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.2V14h-.2a1.7 1.7 0 0 0-1.5 1Z"/></symbol>
-    <symbol id="i-skill-actions" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 9 5 3-5 3V9Z"/></symbol>
-    <symbol id="i-skill-vercel" viewBox="0 0 24 24"><path d="M12 4 21 20H3L12 4Z"/></symbol>
-    <symbol id="i-skill-netlify" viewBox="0 0 24 24"><path d="M12 3 21 12l-9 9-9-9 9-9Z"/><path d="M8 12h8"/></symbol>
   </svg>
 
   <!-- Portfolio AI assistant widget -->
@@ -601,21 +563,7 @@
     </section>
   </div>
 
-  <script src="main.js?v=25" defer></script>
+  <script src="main.js?v=28" defer></script>
   <script src="chat.js?v=2" defer></script>
-  <script>
-    // The 3D hero is decorative: fetch three.js + WebGL init only after the
-    // page has loaded and the main thread is idle, so it never competes with
-    // first paint, fonts or the typing headline.
-    window.addEventListener('load', () => {
-      const enabled = window.matchMedia('(min-width: 861px) and (hover: hover) and (pointer: fine)').matches
-        && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        && !(navigator.connection && navigator.connection.saveData);
-      if (!enabled) return;
-      const start = () => { import('./three-scene.js'); };
-      if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 1500 });
-      else setTimeout(start, 300);
-    });
-  </script>
 </body>
 </html>

@@ -15,8 +15,8 @@ The AI Chat Application is a real-time chat app with a vanilla JavaScript fronte
 - Live demo: https://chat-app-steel-alpha.vercel.app/
 - GitHub repository: https://github.com/Rabiabbasi66/Chat-app
 
-## 3D Portfolio Website
-The 3D Portfolio Website is this site. It uses a Three.js hero scene, a FastAPI + MongoDB contact backend and a RAG chat assistant that answers questions about Fazal. It is deployed on Vercel and showcases Fazal's projects, skills and AI workflow.
+## Portfolio Website
+The Portfolio Website is this site. It has a clean developer and terminal style, built with HTML, CSS and JavaScript, with a FastAPI + MongoDB contact backend and a RAG chat assistant that answers questions about Fazal. It is deployed on Vercel and showcases Fazal's projects, skills and AI workflow.
 - Live demo: https://fazal-rabbi-abbasi-website.vercel.app/
 - GitHub repository: https://github.com/Rabiabbasi66/Fazal-Rabbi-Abbasi-Website
 

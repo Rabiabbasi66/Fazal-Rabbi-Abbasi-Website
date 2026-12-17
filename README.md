@@ -96,20 +96,19 @@ The live demo uses the mock AI response service included in the repository.
 
 ---
 
-### 3D Portfolio Website
+### Portfolio Website
 
-**This site: a hand-built portfolio with a warm editorial design and a small Three.js layer.**
+**This site: a clean developer and terminal style portfolio with a live RAG chatbot.**
 
-A single-page portfolio written in plain HTML, CSS and JavaScript, with no frontend framework or build step. The visual system uses a warm white and beige palette with terracotta accents, self-hosted Inter, a typewriter hero, subtle Three.js shapes and a responsive project grid.
+A single-page portfolio written in plain HTML, CSS and JavaScript, with no frontend framework or build step. It uses a white, light-teal and dark-teal palette with coral accents, self-hosted Space Grotesk, Inter and JetBrains Mono fonts, a typed status pill, rotating hero arcs, a sliding tech strip, project cards with thumbnails and a live RAG chat widget.
 
-- Responsive layout at phone, tablet and desktop widths, with a mobile navigation menu
-- Skills grid rendered from a single `SKILLS` array, keyboard-accessible project filters, visible focus states and reduced-motion support
-- Contact form with client-side validation and a FastAPI and MongoDB service
+- Responsive layout at phone, tablet and desktop widths, with a mobile navigation menu and scroll progress line
+- Skills grid rendered from a single `SKILLS` array, visible focus states and reduced-motion support
+- Contact form with client-side validation, Formspree support and a FastAPI + MongoDB fallback
 - Email address assembled on click rather than exposed as a plain `mailto:` link in the HTML
-- Three.js background paused when the hero is off-screen or the tab is hidden
-- Includes a RAG chatbot that answers questions about me.
+- Includes a live RAG chatbot that answers questions about me.
 
-**Stack:** HTML, CSS, JavaScript, Three.js, FastAPI, Python, MongoDB, Vercel.
+**Stack:** HTML, CSS, JavaScript, FastAPI, Python, MongoDB, Vercel.
 
 **Links:** [Live site](https://fazal-rabbi-abbasi-website.vercel.app/) · [GitHub repository](https://github.com/Rabiabbasi66/Fazal-Rabbi-Abbasi-Website)
 
@@ -137,14 +136,14 @@ Edit or add files in `knowledge/`, then run `python ingest.py` from the repo roo
 
 The portfolio renders these from one `SKILLS` array in `main.js`, grouped by category.
 
-### Skills (30)
+### Skills (29)
 
 - **Languages & Frontend:** Python, HTML, CSS, JavaScript, React, Three.js (basic)
 - **Mobile:** Flutter, React Native
 - **Backend & APIs:** FastAPI, REST APIs, Redis, Postman
 - **Databases:** MongoDB, PostgreSQL
 - **AI & ML:** LLMs, Prompt engineering, Token prediction (how LLMs generate text), Ultralytics YOLOv8 (classification), Streamlit, Modal
-- **DevOps & Cloud:** Linux, Docker, Nginx, Git, GitHub, CI/CD, Jenkins, GitHub Actions
+- **DevOps & Cloud:** Linux, Docker, Nginx, Git, GitHub, CI/CD, GitHub Actions
 - **Deployment:** Vercel, Netlify
 
 ### AI knowledge
@@ -178,9 +177,8 @@ Coursework and projects span full-stack web development, AI engineering, databas
 
 ```text
 Browser (static site on Vercel)
-  ├─ index.html + style.css + main.js      -> portfolio UI, contact form, GitHub feed
+  ├─ index.html + style.css + main.js      -> portfolio UI, skills, contact form (Formspree or backend)
   ├─ chat.js                               -> floating "Ask about Fazal" widget (SSE)
-  ├─ three-scene.js (desktop only)         -> decorative Three.js hero background
   └─ fetch / streaming POST
         │
         ├─ POST /contact ──> FastAPI (backend/, Vercel Python function)
@@ -202,15 +200,14 @@ Browser (static site on Vercel)
 .
 ├── index.html          # Single-page portfolio
 ├── style.css           # Design tokens, layout and responsive styles
-├── main.js             # Typing hero, skills rendering, navigation and form logic
+├── main.js             # Status typing, navigation, scroll progress, reveals, skills and form logic
 ├── chat.js             # RAG chat widget (calls POST /api/chat, renders SSE)
-├── three-scene.js      # Subtle Three.js hero background (desktop, fine pointer)
 ├── knowledge/          # Markdown knowledge base for the RAG assistant
 ├── ingest.py           # Chunks knowledge/, embeds with Gemini, writes backend/kb.json
 ├── learn_rag.py        # Offline walkthrough of the RAG pipeline
 ├── robots.txt / sitemap.xml / vercel.json  # SEO and site security headers
 ├── images/             # Portrait, project and social preview images
-├── fonts/              # Self-hosted Inter font files
+├── fonts/              # Self-hosted Space Grotesk, Inter and JetBrains Mono fonts
 ├── docs/               # Deployment and RAG explanation notes
 └── backend/            # FastAPI service: contact, projects, skills, services, auth, chat
     ├── app/            # Settings, routes, RAG modules, security and rate limiting
@@ -220,7 +217,7 @@ Browser (static site on Vercel)
     └── .env.example    # Placeholder-only list of backend environment variables
 ```
 
-The frontend is intentionally static. The contact form posts to the FastAPI service in `backend/`, which stores submissions in MongoDB and sends an SMTP notification.
+The frontend is intentionally static. The contact form uses Formspree when `FORMSPREE_FORM_ID` is set in `main.js` and otherwise posts to the FastAPI service in `backend/`, which stores submissions in MongoDB and sends an SMTP notification.
 
 ---
 

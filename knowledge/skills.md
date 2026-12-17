@@ -16,7 +16,7 @@ Fazal works with MongoDB and PostgreSQL. He has also used MySQL. He stores appli
 Fazal understands how large language models work, including tokens, next-token prediction, context windows, temperature and hallucination. He uses prompt engineering, has built a real-time chat application with a mock AI reply service, and built this portfolio RAG assistant. He also works with Ultralytics YOLOv8 for image classification and has used Streamlit and Modal. He knows the basics of RAG and is learning it further through this portfolio assistant.
 
 ## DevOps and cloud
-Fazal uses Linux, Docker, Nginx, Git and GitHub. He works with CI/CD using Jenkins and GitHub Actions, including a GitHub Actions release pipeline. He deploys projects with Vercel and Netlify and uses Streamlit Community Cloud and Modal for AI apps.
+Fazal uses Linux, Docker, Nginx, Git and GitHub. He works with CI/CD using GitHub Actions, including a GitHub Actions release pipeline. He deploys projects with Vercel and Netlify and uses Streamlit Community Cloud and Modal for AI apps.
 
 ## Soft skills and workflow
 Fazal owns the idea, logic and architecture of what he builds. He uses AI tools to speed up code implementation, then reviews, tests and fixes every output before it ships. He values validation, error handling, logging, Docker, CI/CD and monitoring in production apps.
